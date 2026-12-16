@@ -1,0 +1,5 @@
+#include <winuser.h>
+1 RT_MANIFEST "setup.manifest"
+#include "../build/payload.rc"
+1 ICON "../assets/app.ico"
+900 RCDATA "../assets/uninstall.ico"
