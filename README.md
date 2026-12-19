@@ -1,6 +1,6 @@
 <div align="center">
 
-# RESIDENT EVIL 5 — PROJECT VR
+<img src="assets/banner.png" alt="Resident Evil 5 — Project VR" width="760">
 
 **Resident Evil 5 in virtual reality, with your own hands.**
 
