@@ -123,7 +123,7 @@ After **every shot** the trigger stays locked until you work the bolt by hand, l
 4. **Push forward.**
 5. **Lower the lever** to lock. The trigger returns.
 
-It works with **either hand**: the support hand, or the rear hand when you hold the rifle by the front alone. There is no cheating: the bolt has to travel all the way back and forth.
+It works with **either hand**: the support hand, or the rear hand when you hold the rifle by the front alone.
 
 ### 🥊 Melee and QTEs
 
@@ -339,7 +339,7 @@ Depois de **cada tiro**, o gatilho trava até você operar o ferrolho com a mão
 4. **Empurre para frente.**
 5. **Abaixe a alavanca** para travar. O gatilho volta.
 
-Funciona com **qualquer uma das duas mãos**: com a mão de apoio, ou com a mão de trás quando você segura o rifle só pela frente. Não dá para "enganar": o ferrolho precisa ir até o fim e voltar.
+Funciona com **qualquer uma das duas mãos**: com a mão de apoio, ou com a mão de trás quando você segura o rifle só pela frente.
 
 ---
 
