@@ -5,9 +5,11 @@
 **Resident Evil 5 in virtual reality, with your own hands.**
 
 ![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
-![Plataforma](https://img.shields.io/badge/platform-Windows%20PCVR-blue)
-![OpenXR](https://img.shields.io/badge/OpenXR-sim-brightgreen)
-![Testado](https://img.shields.io/badge/tested%20with-Meta%20Quest%202-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows%20PCVR-blue)
+![OpenXR](https://img.shields.io/badge/OpenXR-supported-brightgreen)
+![Tested](https://img.shields.io/badge/tested%20with-Meta%20Quest%202-lightgrey)
+
+<img src="assets/progress.svg" alt="Development progress: Game in VR 92%, Quest Move mode 70%" width="820">
 
 **[🇺🇸 English](#-english)** · **[🇧🇷 Português](#-português)**
 
@@ -23,16 +25,7 @@ It is still RE5: the story, levels, enemies, damage and partner AI are the origi
 
 > 🚧 **Work in progress.** Some parts are still being tuned. The installer has not been released yet.
 
-### 📊 Progress
-
-Author's estimate.
-
-| Part | Progress | |
-|---|---|---|
-| **Game in VR** | `█████████░` | **92%** |
-| **Quest Move mode** | `███████░░░` | **70%** |
-
-**What is still missing:**
+### 🚧 What is still missing
 
 - Releasing the **installer**.
 - **Sniper scopes**: zoom through the lens.
@@ -229,16 +222,7 @@ O jogo continua sendo o RE5: a história, as fases, os inimigos, o dano e o parc
 
 > 🚧 **Projeto em desenvolvimento.** Algumas partes ainda estão sendo ajustadas. O instalador ainda não foi lançado.
 
-### 📊 Andamento
-
-Estimativa do autor.
-
-| Parte | Progresso | |
-|---|---|---|
-| **Jogo em VR** | `█████████░` | **92%** |
-| **Modo Quest Move** | `███████░░░` | **70%** |
-
-**O que ainda falta:**
+### 🚧 O que ainda falta
 
 - Lançar o **instalador**.
 - **Luneta das snipers**: zoom pela lente.
@@ -249,7 +233,7 @@ Estimativa do autor.
 
 ### Sumário
 
-- [Andamento](#-andamento)
+- [O que ainda falta](#-o-que-ainda-falta)
 - [O que o jogo faz](#-o-que-o-jogo-faz)
 - [Controles](#-controles)
 - [Armas, coldres e recarga](#-armas-coldres-e-recarga)
