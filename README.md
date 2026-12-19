@@ -19,7 +19,7 @@
 
 ## 🇺🇸 English
 
-**RE5 Project VR** turns the PC version of Resident Evil 5 into a first‑person virtual reality game. You see through your character's eyes, aim with your controller, draw weapons from holsters on your body, reload with your own hands, throw grenades with your arm and punch Majini for real.
+**RE5 Project VR** turns the PC version of Resident Evil 5 into a first‑person virtual reality game. You see through your character's eyes, aim with your controller, draw weapons from holsters on your body, reload with your own hands, throw grenades with your arm and fight with your own movement in the punch interactions.
 
 It is still RE5: the story, levels, enemies, damage and partner AI are the original ones. What changes is **how you act inside it**.
 
@@ -42,7 +42,7 @@ It is still RE5: the story, levels, enemies, damage and partner AI are the origi
 | 🙌 **Real hands** | The character's arms and fingers follow your controllers. Fingers close as you squeeze grip and trigger. |
 | 🔫 **Holsters on your body** | Pistol at the hip, long gun on the back, knife on the shoulder, grenades and healing on the chest. |
 | 🔁 **Manual reloading** | Drop the magazine, grab a new one from your belt, seat it and work the bolt. Shotguns take one shell at a time. |
-| 🥊 **Real punches** | Stunned a Majini? Punch it with your controller. |
+| 🥊 **Punch interactions** | The game asks for a punch? Throw it with your own arm: your movement lands the blow. |
 | 🤝 **Arm‑shaking QTE** | Grabbed by an enemy? Shake your controllers to break free. |
 | 💣 **Physical throwing** | Grenades and eggs leave your hand at your hand's own speed, with real gravity and weight. |
 | 🧍 **A body that follows you** | Lean your head and the torso bends. Step in your room and the character walks. |
@@ -67,7 +67,7 @@ Described for **Meta Quest Touch** controllers. The gun hand is the **right** on
 | **Head** | Look around |
 | **Real steps** | The character walks the same distance |
 | **Shake the controllers** | Break free from a grab |
-| **Fast controller punch** | Hit a stunned enemy |
+| **Punch motion** | Answer a melee prompt, such as a stunned Majini |
 
 > The game's buttons keep working as always. The mod only adds gestures on top.
 
@@ -130,7 +130,7 @@ It works with **either hand**: the support hand, or the rear hand when you hold 
 
 ### 🥊 Melee and QTEs
 
-- **Punch a stunned Majini.** Shot it in the head and it is stunned? The melee prompt appears. Throw a fast punch with either controller and the blow lands at once, with the game's own damage and animation. The player animation is sped up so the hit does not wait, and the X button still works.
+- **Punch interaction.** Shoot a Majini in the head and it staggers, and the game offers its melee prompt. Answer with a real punch: swing either arm and the blow lands the moment your fist moves, with the game's own damage and animation. The character's animation is sped up so the hit never waits, and the X button still works.
 - **Fist icon.** In place of X, the prompt shows an animated fist, only on punch prompts.
 - **Knife in hand.** Draw the knife from the shoulder and **actually slash**: the cut is the game's own, applied the moment the blade passes.
 - **Punch the rock (chapter 6‑3).** In the scene where you must break the boulder, a real punch counts as the QTE. Your hand collides with the rock, the controller rumbles on contact, and the other hand follows the game's animation.
@@ -216,7 +216,7 @@ Fan project, not affiliated with or endorsed by Capcom. Resident Evil is a Capco
 
 ## 🇧🇷 Português
 
-**RE5 Project VR** transforma o Resident Evil 5 de PC em um jogo de realidade virtual em primeira pessoa. Você vê pelos olhos do personagem, mira com o controle, saca a arma do coldre, recarrega com as próprias mãos, joga granada com o braço e dá soco de verdade nos Majini.
+**RE5 Project VR** transforma o Resident Evil 5 de PC em um jogo de realidade virtual em primeira pessoa. Você vê pelos olhos do personagem, mira com o controle, saca a arma do coldre, recarrega com as próprias mãos, joga granada com o braço e luta com o próprio movimento nas interações de soco.
 
 O jogo continua sendo o RE5: a história, as fases, os inimigos, o dano e o parceiro são os do original. O que muda é **como você age dentro dele**.
 
@@ -257,7 +257,7 @@ O jogo continua sendo o RE5: a história, as fases, os inimigos, o dano e o parc
 | 🙌 **Mãos de verdade** | Os braços e os dedos do personagem acompanham os seus controles. Os dedos se fecham conforme você aperta o grip e o gatilho. |
 | 🔫 **Coldres no corpo** | Pistola na cintura, arma longa nas costas, faca no ombro, granadas e cura no peito. Você pega cada coisa no lugar certo. |
 | 🔁 **Recarga manual** | Tire o pente, pegue outro no cinto, encaixe e puxe o ferrolho. Espingardas recebem um cartucho de cada vez. |
-| 🥊 **Soco de verdade** | Atordoou o Majini? Dê o soco com o controle. |
+| 🥊 **Interação de soco** | O jogo pede um soco? Dê com o seu braço: o seu movimento aplica o golpe. |
 | 🤝 **QTE com os braços** | Agarrado por um inimigo? Balance os controles para se soltar. |
 | 💣 **Arremesso físico** | Granadas e ovos saem com a velocidade da sua mão, com gravidade e peso reais. |
 | 🧍 **Corpo que acompanha você** | Incline a cabeça e o tronco dobra. Dê um passo no quarto e o personagem anda. |
@@ -284,7 +284,7 @@ Descrito para os controles **Meta Quest Touch**. A mão da arma é a **direita**
 | **Cabeça** | Olhar em volta |
 | **Passos de verdade** | O personagem anda a mesma distância |
 | **Balançar os controles** | Soltar-se de um agarrão |
-| **Soco rápido com o controle** | Golpear um inimigo atordoado |
+| **Movimento de soco** | Responder a um aviso de golpe, como num Majini atordoado |
 
 > Os botões do jogo continuam funcionando como sempre. O mod só acrescenta gestos por cima.
 
@@ -351,7 +351,7 @@ Funciona com **qualquer uma das duas mãos**: com a mão de apoio, ou com a mão
 
 ### 🥊 Combate corpo a corpo e QTEs
 
-- **Soco no Majini atordoado.** Acertou a cabeça e o inimigo ficou atordoado? O aviso de golpe aparece. Dê um soco rápido com o controle (qualquer mão) e o golpe sai na hora, com o dano e a animação do jogo. A animação do personagem é acelerada para o soco entrar sem demora, e o botão X continua funcionando.
+- **Interação de soco.** Acertou a cabeça de um Majini e ele cambaleou? O jogo mostra o aviso de golpe. Responda com um soco de verdade: mova qualquer um dos braços e o golpe sai assim que o punho se move, com o dano e a animação do próprio jogo. A animação do personagem é acelerada para o golpe não demorar, e o botão X continua funcionando.
 - **Ícone do punho.** No lugar do X, o aviso mostra um punho animado, só nos golpes de soco.
 - **Faca na mão.** Tire a faca do ombro e **corte de verdade**: o corte é o do jogo, no momento em que a lâmina passa.
 - **Soco na pedra (capítulo 6-3).** Na cena em que é preciso quebrar a pedra, o soco real vale como o QTE. A mão tem colisão com a pedra, o controle vibra no toque, e a outra mão segura na animação do jogo.
