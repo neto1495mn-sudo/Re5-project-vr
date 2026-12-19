@@ -2,29 +2,254 @@
 
 # RESIDENT EVIL 5 — PROJECT VR
 
-**Resident Evil 5 em realidade virtual, com as suas mãos.**
+**Resident Evil 5 in virtual reality, with your own hands.**
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-orange)
-![Plataforma](https://img.shields.io/badge/plataforma-Windows%20PCVR-blue)
+![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+![Plataforma](https://img.shields.io/badge/platform-Windows%20PCVR-blue)
 ![OpenXR](https://img.shields.io/badge/OpenXR-sim-brightgreen)
-![Testado](https://img.shields.io/badge/testado%20com-Meta%20Quest%202-lightgrey)
+![Testado](https://img.shields.io/badge/tested%20with-Meta%20Quest%202-lightgrey)
 
-**[🇧🇷 Português](#-português)** · **[🇺🇸 English](#-english)**
+**[🇺🇸 English](#-english)** · **[🇧🇷 Português](#-português)**
 
 </div>
 
 ---
 
+## 🇺🇸 English
+
+**RE5 Project VR** turns the PC version of Resident Evil 5 into a first‑person virtual reality game. You see through your character's eyes, aim with your controller, draw weapons from holsters on your body, reload with your own hands, throw grenades with your arm and punch Majini for real.
+
+It is still RE5: the story, levels, enemies, damage and partner AI are the original ones. What changes is **how you act inside it**.
+
+> 🚧 **Work in progress.** Some parts are still being tuned. The installer has not been released yet.
+
+### 📊 Progress
+
+Author's estimate.
+
+| Part | Progress | |
+|---|---|---|
+| **Overall project** | `█████████▌` | **95%** |
+| **Quest Move mode** | `███████░░░` | **70%** |
+
+**What is still missing:**
+
+- Releasing the **installer**.
+- **Sniper scopes**: zoom through the lens.
+- **Bolt guide circle** on the remaining weapons.
+- **Camera** that sometimes ends up facing the wrong way on certain game camera changes.
+- **Quest Move mode**: final tuning and more testing.
+- Testing with **headsets other than the Quest 2**.
+
+### ✨ What it does
+
+| | |
+|---|---|
+| 👀 **First person in stereo 3D** | The camera sits in the character's eyes, with a separate image per eye. Look around by moving your head. |
+| 🙌 **Real hands** | The character's arms and fingers follow your controllers. Fingers close as you squeeze grip and trigger. |
+| 🔫 **Holsters on your body** | Pistol at the hip, long gun on the back, knife on the shoulder, grenades and healing on the chest. |
+| 🔁 **Manual reloading** | Drop the magazine, grab a new one from your belt, seat it and work the bolt. Shotguns take one shell at a time. |
+| 🥊 **Real punches** | Stunned a Majini? Punch it with your controller. |
+| 🤝 **Arm‑shaking QTE** | Grabbed by an enemy? Shake your controllers to break free. |
+| 💣 **Physical throwing** | Grenades and eggs leave your hand at your hand's own speed, with real gravity and weight. |
+| 🧍 **A body that follows you** | Lean your head and the torso bends. Step in your room and the character walks. |
+| 🛡️ **Comfort first** | Cutscenes, menus and moments where the game takes the camera off the body go to a comfortable flat screen. |
+
+### 🎮 Controls
+
+Described for **Meta Quest Touch** controllers. The gun hand is the **right** one for Chris and the **left** one for Sheva, who is left‑handed: the mod mirrors everything on its own.
+
+| Control | Action |
+|---|---|
+| **Left stick** | Move |
+| **Right stick** | Turn |
+| **Gun hand grip** | Hold the weapon. Let go and it returns to its holster |
+| **Gun hand trigger** | Fire |
+| **Other hand grip** | Support hand: two‑hand the gun, take the magazine, work the bolt |
+| **A / B / X / Y** | The original game's buttons (action, dodge, inventory…) |
+| **Y** | Opens the game's inventory |
+| **B + Y together** | Opens and closes the **mod menu** |
+| **Menu button** | Pause (Start) |
+| **Left grip + menu button** | Skip cutscene (Back) |
+| **Head** | Look around |
+| **Real steps** | The character walks the same distance |
+| **Shake the controllers** | Break free from a grab |
+| **Fast controller punch** | Hit a stunned enemy |
+
+> The game's buttons keep working as always. The mod only adds gestures on top.
+
+### 🔫 Weapons, holsters and reloading
+
+#### Holsters on your body
+
+Everything lives at a place on your body. **Reach there and squeeze the grip.**
+
+| Place | What it holds |
+|---|---|
+| **Waist (gun hand hip)** | Pistols and magnums |
+| **Back (over the shoulder)** | Long guns: SMGs, rifles, shotguns |
+| **Opposite shoulder** | Knife |
+| **Right chest** | Grenades |
+| **Left chest** | Healing: spray, herbs and eggs |
+
+- A weapon **only comes** when your hand grabs its holster. Release the grip and it goes back. Release while your hand is moving and it flies a little, then returns.
+- Holsters follow the game's inventory. In the inventory, **X** sends the weapon under the cursor to its holster and **B** closes it.
+- You can never draw herbs, ammo or any other item as if it were a weapon.
+- Holsters are mirrored per character. With Sheva the knife sits on the right shoulder.
+
+#### Holding and aiming
+
+- **One hand:** the gun follows your wrist. The game's aim and the laser come out of the barrel.
+- **Two hands:** bring the other hand to the right spot on the weapon and squeeze. The gun steadies, the torso turns about 45° toward the support side and the front hand steers the aim, like modern VR games.
+- **Long gun in the front hand only:** you can let go with the rear hand and hold the rifle by its fore end alone, leaving the other hand free.
+- **Weight and recoil:** every weapon has weight. A heavy one lags slightly when you start or stop moving. Each shot kicks the gun back and the muzzle up, and a spring brings it back. Two hands make it feel lighter.
+- **Rumble:** each shot rumbles the controller. The minigun shakes hard, in time with its spinning barrels.
+- **Holographic sight:** the MP5 has glass and a red dot, with adjustable size and brightness.
+- **Laser:** always comes out of the weapon in your hand.
+
+#### Reloading by hand
+
+1. **Reach to your belt with the support hand** and squeeze the grip. The magazine drops out and a fresh one appears in your hand.
+2. **Bring it to the weapon.** It seats using the game's original animation.
+3. **Work the bolt** with the support hand.
+
+| Weapon | How it reloads |
+|---|---|
+| Pistols, SIG 556, AK‑74, MP5, SMGs | Magazine and bolt, following the game's original motions |
+| Shotguns | One shell at a time until full |
+| Hydra | The gun breaks open to be loaded |
+| **S75 sniper** | **Manual bolt after every shot** (see below) |
+| Other weapons | The game's own reload, on the **A** button |
+
+The new magazine holds **real ammo**: what you carry, up to the weapon's capacity. Give up halfway and the old magazine goes back as it was.
+
+#### 🎯 S75 sniper: manual bolt
+
+After **every shot** the trigger stays locked until you work the bolt by hand, like a real bolt‑action rifle:
+
+1. **Grab the bolt knob** with the grip.
+2. **Lift the lever** to unlock.
+3. **Pull all the way back.**
+4. **Push forward.**
+5. **Lower the lever** to lock. The trigger returns.
+
+It works with **either hand**: the support hand, or the rear hand when you hold the rifle by the front alone. There is no cheating: the bolt has to travel all the way back and forth.
+
+### 🥊 Melee and QTEs
+
+- **Punch a stunned Majini.** Shot it in the head and it is stunned? The melee prompt appears. Throw a fast punch with either controller and the blow lands at once, with the game's own damage and animation. The player animation is sped up so the hit does not wait, and the X button still works.
+- **Fist icon.** In place of X, the prompt shows an animated fist, only on punch prompts.
+- **Knife in hand.** Draw the knife from the shoulder and **actually slash**: the cut is the game's own, applied the moment the blade passes.
+- **Punch the rock (chapter 6‑3).** In the scene where you must break the boulder, a real punch counts as the QTE. Your hand collides with the rock, the controller rumbles on contact, and the other hand follows the game's animation.
+- **Breaking free of a grab.** When an enemy holds you, the game asks you to shake the stick. **Shake both controllers** up and down. Each shake counts as one stick flip on the game's own counter, so difficulty and failure are the RE5 ones. An animation of the controllers shaking replaces the stick icon.
+- **Sheva's kick.** When Sheva frees you, you can watch the character fly in third person, if you prefer (menu option).
+
+### 💣 Items, grenades, herbs and eggs
+
+#### 🧰 Picking up items by hand
+
+Walk up to an item on the floor and it **rises and floats** at chest height. Reach out and **squeeze the grip**: the item shrinks and settles in your palm. Let go and the game puts it in your **inventory**, with all its rules (full inventory, co‑op, sounds). Not taken? It gently settles back down.
+
+The X button still picks items up, as always.
+
+#### 💣 Grenades
+
+1. **Take the grenade from your right chest.**
+2. **Pull the pin with the other hand**: the pin swings under gravity, your finger hooks the ring and you pull.
+3. **Throw.** Release the grip in motion: the grenade leaves at **your hand's speed**, with real gravity and the air drag of a 0.4 kg grenade.
+
+Bounce, roll, fuse and explosion are the game's. You can only throw after the pin is out. Normal, fire and flash grenades are supported.
+
+#### 🌿 Healing and eggs
+
+- **Spray and herbs** live on the left chest. **Grip** to take, **trigger** to use. The game heals in its own way, and Sheva is healed too if she is close.
+- **Eggs** behave like lighter grenades: throw them, or **bring them to your mouth** to eat.
+
+### 🧍 Body, camera and movement
+
+- **Adjustable eye height and eye advance**, in VR and on the flat screen.
+- **Leaning body.** Tilt your head forward, back or sideways and the character's torso bends at the waist, taking the camera and hands along. Handy for looking under a ledge. The limit is adjustable.
+- **Real walking.** Step in your room and the character walks the same distance. The stick still works.
+- **Smooth turning**, with a dead zone so the body never turns on its own.
+- **Dedicated aiming walk**, so you can move with the weapon raised. Speed is adjustable.
+- **Arms and hands** follow the controllers, with elbows and shoulders in the right place. Arms never stretch: only the shoulder advances.
+- **No hand in your face.** The camera stops drawing what is right against the eye, so hand and weapon never block your view.
+
+### 🎬 Cutscenes, menus and vehicles
+
+- **Menus always in 2D**, including the pause screen. In game, use the mod menu (B + Y).
+- **Cutscenes and camera cuts on a flat screen.** When the game takes the camera off the body (cutscenes, certain interactions, the Mercenaries result screen), the image moves to a comfortable flat screen and returns to 3D right after. Being grabbed and aiming stay in 3D.
+- **Boat:** the fixed guns (the boat's minigun and the other one) work with both grips and the left stick, with no flat screen, and a red dot on the target replaces the crosshair.
+- **Jeep:** the ride is on the flat screen, to avoid motion sickness.
+- **Skip cutscene:** left grip + menu button.
+
+### 🕹️ Quest Move mode
+
+Prefer to play seated, in third person? **Quest Move mode** is a flat screen like RE5 with PlayStation Move or RE4 on the Wii.
+
+- Hold the **grip** to ready the weapon. A **small reticle** shows where the controller points.
+- The **trigger** fires. The camera turns only with the stick.
+- Option to use the **game's own mouse aim**.
+- Quest Move is separate from immersive mode: turning one on does not touch the other.
+
+### ⚙️ Mod menu
+
+**B + Y together** open and close the menu, which has four tabs:
+
+| Tab | What it adjusts |
+|---|---|
+| **Camera** | Eye height and advance, body lean, flat screen in scenes, Sheva's kick |
+| **Quest Move** | Turns Quest Move mode and the game's mouse aim on |
+| **Weapons** | Manual reload, weight and recoil, grenade, holographic sight |
+| **Resolution** | Per‑eye resolution |
+
+### 📋 Requirements
+
+- **An original copy of Resident Evil 5 for PC (Steam)**, DirectX 9 version. The game is **not** included.
+- **A PCVR headset with OpenXR.** Tested with **Meta Quest 2**. The mod recognizes Quest, Valve Index, HTC Vive, Windows Mixed Reality and Pico profiles, but only the Quest 2 has been tested.
+- A graphics card with **Vulkan** support.
+
+### 📦 Installation
+
+The installer **has not been released yet**. When it is, it will be on this repository's **Releases** page.
+
+**Download it only from here.** It installs what is needed, keeps a copy of anything it replaces, and comes with an uninstaller that undoes only what was installed, without touching the original game or your save.
+
+### ⚠️ Notice
+
+Fan project, not affiliated with or endorsed by Capcom. Resident Evil is a Capcom trademark. Use at your own risk and **back up your save**.
+
+---
+
 ## 🇧🇷 Português
 
-**RE5 Project VR** transforma o Resident Evil 5 de PC em um jogo de realidade virtual em primeira pessoa. Você vê pelos olhos do personagem, mira com o controle, saca a arma do coldre, recarrega com as próprias mãos, joga granada com o braço e dá soco de verdade no zumbi.
+**RE5 Project VR** transforma o Resident Evil 5 de PC em um jogo de realidade virtual em primeira pessoa. Você vê pelos olhos do personagem, mira com o controle, saca a arma do coldre, recarrega com as próprias mãos, joga granada com o braço e dá soco de verdade nos Majini.
 
 O jogo continua sendo o RE5: a história, as fases, os inimigos, o dano e o parceiro são os do original. O que muda é **como você age dentro dele**.
 
 > 🚧 **Projeto em desenvolvimento.** Algumas partes ainda estão sendo ajustadas. O instalador ainda não foi lançado.
 
+### 📊 Andamento
+
+Estimativa do autor.
+
+| Parte | Progresso | |
+|---|---|---|
+| **Projeto geral** | `█████████▌` | **95%** |
+| **Modo Quest Move** | `███████░░░` | **70%** |
+
+**O que ainda falta:**
+
+- Lançar o **instalador**.
+- **Luneta das snipers**: zoom pela lente.
+- **Círculo-guia do ferrolho** nas demais armas.
+- **Câmera** que às vezes fica virada para o lado errado em certas trocas de câmera do jogo.
+- **Modo Quest Move**: ajustes finais e mais testes.
+- Testes com **outros headsets** além do Quest 2.
+
 ### Sumário
 
+- [Andamento](#-andamento)
 - [O que o jogo faz](#-o-que-o-jogo-faz)
 - [Controles](#-controles)
 - [Armas, coldres e recarga](#-armas-coldres-e-recarga)
@@ -48,7 +273,7 @@ O jogo continua sendo o RE5: a história, as fases, os inimigos, o dano e o parc
 | 🙌 **Mãos de verdade** | Os braços e os dedos do personagem acompanham os seus controles. Os dedos se fecham conforme você aperta o grip e o gatilho. |
 | 🔫 **Coldres no corpo** | Pistola na cintura, arma longa nas costas, faca no ombro, granadas e cura no peito. Você pega cada coisa no lugar certo. |
 | 🔁 **Recarga manual** | Tire o pente, pegue outro no cinto, encaixe e puxe o ferrolho. Espingardas recebem um cartucho de cada vez. |
-| 🥊 **Soco de verdade** | Atordoou o zumbi? Dê o soco com o controle. |
+| 🥊 **Soco de verdade** | Atordoou o Majini? Dê o soco com o controle. |
 | 🤝 **QTE com os braços** | Agarrado por um inimigo? Balance os controles para se soltar. |
 | 💣 **Arremesso físico** | Granadas e ovos saem com a velocidade da sua mão, com gravidade e peso reais. |
 | 🧍 **Corpo que acompanha você** | Incline a cabeça e o tronco dobra. Dê um passo no quarto e o personagem anda. |
@@ -142,7 +367,7 @@ Funciona com **qualquer uma das duas mãos**: com a mão de apoio, ou com a mão
 
 ### 🥊 Combate corpo a corpo e QTEs
 
-- **Soco no zumbi atordoado.** Acertou a cabeça e o inimigo ficou atordoado? O aviso de golpe aparece. Dê um soco rápido com o controle (qualquer mão) e o golpe sai na hora, com o dano e a animação do jogo. A animação do personagem é acelerada para o soco entrar sem demora, e o botão X continua funcionando.
+- **Soco no Majini atordoado.** Acertou a cabeça e o inimigo ficou atordoado? O aviso de golpe aparece. Dê um soco rápido com o controle (qualquer mão) e o golpe sai na hora, com o dano e a animação do jogo. A animação do personagem é acelerada para o soco entrar sem demora, e o botão X continua funcionando.
 - **Ícone do punho.** No lugar do X, o aviso mostra um punho animado, só nos golpes de soco.
 - **Faca na mão.** Tire a faca do ombro e **corte de verdade**: o corte é o do jogo, no momento em que a lâmina passa.
 - **Soco na pedra (capítulo 6-3).** Na cena em que é preciso quebrar a pedra, o soco real vale como o QTE. A mão tem colisão com a pedra, o controle vibra no toque, e a outra mão segura na animação do jogo.
@@ -235,194 +460,6 @@ O instalador **ainda não foi lançado**. Quando sair, estará na página **Rele
 ### ⚠️ Aviso
 
 Projeto de fã, sem ligação com a Capcom. Resident Evil é marca da Capcom. Use por sua conta e risco e **guarde uma cópia do seu save**.
-
----
-
-## 🇺🇸 English
-
-**RE5 Project VR** turns the PC version of Resident Evil 5 into a first‑person virtual reality game. You see through your character's eyes, aim with your controller, draw weapons from holsters on your body, reload with your own hands, throw grenades with your arm and punch zombies for real.
-
-It is still RE5: the story, levels, enemies, damage and partner AI are the original ones. What changes is **how you act inside it**.
-
-> 🚧 **Work in progress.** Some parts are still being tuned. The installer has not been released yet.
-
-### ✨ What it does
-
-| | |
-|---|---|
-| 👀 **First person in stereo 3D** | The camera sits in the character's eyes, with a separate image per eye. Look around by moving your head. |
-| 🙌 **Real hands** | The character's arms and fingers follow your controllers. Fingers close as you squeeze grip and trigger. |
-| 🔫 **Holsters on your body** | Pistol at the hip, long gun on the back, knife on the shoulder, grenades and healing on the chest. |
-| 🔁 **Manual reloading** | Drop the magazine, grab a new one from your belt, seat it and work the bolt. Shotguns take one shell at a time. |
-| 🥊 **Real punches** | Stunned a zombie? Punch it with your controller. |
-| 🤝 **Arm‑shaking QTE** | Grabbed by an enemy? Shake your controllers to break free. |
-| 💣 **Physical throwing** | Grenades and eggs leave your hand at your hand's own speed, with real gravity and weight. |
-| 🧍 **A body that follows you** | Lean your head and the torso bends. Step in your room and the character walks. |
-| 🛡️ **Comfort first** | Cutscenes, menus and moments where the game takes the camera off the body go to a comfortable flat screen. |
-
-### 🎮 Controls
-
-Described for **Meta Quest Touch** controllers. The gun hand is the **right** one for Chris and the **left** one for Sheva, who is left‑handed: the mod mirrors everything on its own.
-
-| Control | Action |
-|---|---|
-| **Left stick** | Move |
-| **Right stick** | Turn |
-| **Gun hand grip** | Hold the weapon. Let go and it returns to its holster |
-| **Gun hand trigger** | Fire |
-| **Other hand grip** | Support hand: two‑hand the gun, take the magazine, work the bolt |
-| **A / B / X / Y** | The original game's buttons (action, dodge, inventory…) |
-| **Y** | Opens the game's inventory |
-| **B + Y together** | Opens and closes the **mod menu** |
-| **Menu button** | Pause (Start) |
-| **Left grip + menu button** | Skip cutscene (Back) |
-| **Head** | Look around |
-| **Real steps** | The character walks the same distance |
-| **Shake the controllers** | Break free from a grab |
-| **Fast controller punch** | Hit a stunned enemy |
-
-> The game's buttons keep working as always. The mod only adds gestures on top.
-
-### 🔫 Weapons, holsters and reloading
-
-#### Holsters on your body
-
-Everything lives at a place on your body. **Reach there and squeeze the grip.**
-
-| Place | What it holds |
-|---|---|
-| **Waist (gun hand hip)** | Pistols and magnums |
-| **Back (over the shoulder)** | Long guns: SMGs, rifles, shotguns |
-| **Opposite shoulder** | Knife |
-| **Right chest** | Grenades |
-| **Left chest** | Healing: spray, herbs and eggs |
-
-- A weapon **only comes** when your hand grabs its holster. Release the grip and it goes back. Release while your hand is moving and it flies a little, then returns.
-- Holsters follow the game's inventory. In the inventory, **X** sends the weapon under the cursor to its holster and **B** closes it.
-- You can never draw herbs, ammo or any other item as if it were a weapon.
-- Holsters are mirrored per character. With Sheva the knife sits on the right shoulder.
-
-#### Holding and aiming
-
-- **One hand:** the gun follows your wrist. The game's aim and the laser come out of the barrel.
-- **Two hands:** bring the other hand to the right spot on the weapon and squeeze. The gun steadies, the torso turns about 45° toward the support side and the front hand steers the aim, like modern VR games.
-- **Long gun in the front hand only:** you can let go with the rear hand and hold the rifle by its fore end alone, leaving the other hand free.
-- **Weight and recoil:** every weapon has weight. A heavy one lags slightly when you start or stop moving. Each shot kicks the gun back and the muzzle up, and a spring brings it back. Two hands make it feel lighter.
-- **Rumble:** each shot rumbles the controller. The minigun shakes hard, in time with its spinning barrels.
-- **Holographic sight:** the MP5 has glass and a red dot, with adjustable size and brightness.
-- **Laser:** always comes out of the weapon in your hand.
-
-#### Reloading by hand
-
-1. **Reach to your belt with the support hand** and squeeze the grip. The magazine drops out and a fresh one appears in your hand.
-2. **Bring it to the weapon.** It seats using the game's original animation.
-3. **Work the bolt** with the support hand.
-
-| Weapon | How it reloads |
-|---|---|
-| Pistols, SIG 556, AK‑74, MP5, SMGs | Magazine and bolt, following the game's original motions |
-| Shotguns | One shell at a time until full |
-| Hydra | The gun breaks open to be loaded |
-| **S75 sniper** | **Manual bolt after every shot** (see below) |
-| Other weapons | The game's own reload, on the **A** button |
-
-The new magazine holds **real ammo**: what you carry, up to the weapon's capacity. Give up halfway and the old magazine goes back as it was.
-
-#### 🎯 S75 sniper: manual bolt
-
-After **every shot** the trigger stays locked until you work the bolt by hand, like a real bolt‑action rifle:
-
-1. **Grab the bolt knob** with the grip.
-2. **Lift the lever** to unlock.
-3. **Pull all the way back.**
-4. **Push forward.**
-5. **Lower the lever** to lock. The trigger returns.
-
-It works with **either hand**: the support hand, or the rear hand when you hold the rifle by the front alone. There is no cheating: the bolt has to travel all the way back and forth.
-
-### 🥊 Melee and QTEs
-
-- **Punch a stunned zombie.** Shot it in the head and it is stunned? The melee prompt appears. Throw a fast punch with either controller and the blow lands at once, with the game's own damage and animation. The player animation is sped up so the hit does not wait, and the X button still works.
-- **Fist icon.** In place of X, the prompt shows an animated fist, only on punch prompts.
-- **Knife in hand.** Draw the knife from the shoulder and **actually slash**: the cut is the game's own, applied the moment the blade passes.
-- **Punch the rock (chapter 6‑3).** In the scene where you must break the boulder, a real punch counts as the QTE. Your hand collides with the rock, the controller rumbles on contact, and the other hand follows the game's animation.
-- **Breaking free of a grab.** When an enemy holds you, the game asks you to shake the stick. **Shake both controllers** up and down. Each shake counts as one stick flip on the game's own counter, so difficulty and failure are the RE5 ones. An animation of the controllers shaking replaces the stick icon.
-- **Sheva's kick.** When Sheva frees you, you can watch the character fly in third person, if you prefer (menu option).
-
-### 💣 Items, grenades, herbs and eggs
-
-#### 🧰 Picking up items by hand
-
-Walk up to an item on the floor and it **rises and floats** at chest height. Reach out and **squeeze the grip**: the item shrinks and settles in your palm. Let go and the game puts it in your **inventory**, with all its rules (full inventory, co‑op, sounds). Not taken? It gently settles back down.
-
-The X button still picks items up, as always.
-
-#### 💣 Grenades
-
-1. **Take the grenade from your right chest.**
-2. **Pull the pin with the other hand**: the pin swings under gravity, your finger hooks the ring and you pull.
-3. **Throw.** Release the grip in motion: the grenade leaves at **your hand's speed**, with real gravity and the air drag of a 0.4 kg grenade.
-
-Bounce, roll, fuse and explosion are the game's. You can only throw after the pin is out. Normal, fire and flash grenades are supported.
-
-#### 🌿 Healing and eggs
-
-- **Spray and herbs** live on the left chest. **Grip** to take, **trigger** to use. The game heals in its own way, and Sheva is healed too if she is close.
-- **Eggs** behave like lighter grenades: throw them, or **bring them to your mouth** to eat.
-
-### 🧍 Body, camera and movement
-
-- **Adjustable eye height and eye advance**, in VR and on the flat screen.
-- **Leaning body.** Tilt your head forward, back or sideways and the character's torso bends at the waist, taking the camera and hands along. Handy for looking under a ledge. The limit is adjustable.
-- **Real walking.** Step in your room and the character walks the same distance. The stick still works.
-- **Smooth turning**, with a dead zone so the body never turns on its own.
-- **Dedicated aiming walk**, so you can move with the weapon raised. Speed is adjustable.
-- **Arms and hands** follow the controllers, with elbows and shoulders in the right place. Arms never stretch: only the shoulder advances.
-- **No hand in your face.** The camera stops drawing what is right against the eye, so hand and weapon never block your view.
-
-### 🎬 Cutscenes, menus and vehicles
-
-- **Menus always in 2D**, including the pause screen. In game, use the mod menu (B + Y).
-- **Cutscenes and camera cuts on a flat screen.** When the game takes the camera off the body (cutscenes, certain interactions, the Mercenaries result screen), the image moves to a comfortable flat screen and returns to 3D right after. Being grabbed and aiming stay in 3D.
-- **Boat:** the fixed guns (the boat's minigun and the other one) work with both grips and the left stick, with no flat screen, and a red dot on the target replaces the crosshair.
-- **Jeep:** the ride is on the flat screen, to avoid motion sickness.
-- **Skip cutscene:** left grip + menu button.
-
-### 🕹️ Quest Move mode
-
-Prefer to play seated, in third person? **Quest Move mode** is a flat screen like RE5 with PlayStation Move or RE4 on the Wii.
-
-- Hold the **grip** to ready the weapon. A **small reticle** shows where the controller points.
-- The **trigger** fires. The camera turns only with the stick.
-- Option to use the **game's own mouse aim**.
-- Quest Move is separate from immersive mode: turning one on does not touch the other.
-
-### ⚙️ Mod menu
-
-**B + Y together** open and close the menu, which has four tabs:
-
-| Tab | What it adjusts |
-|---|---|
-| **Camera** | Eye height and advance, body lean, flat screen in scenes, Sheva's kick |
-| **Quest Move** | Turns Quest Move mode and the game's mouse aim on |
-| **Weapons** | Manual reload, weight and recoil, grenade, holographic sight |
-| **Resolution** | Per‑eye resolution |
-
-### 📋 Requirements
-
-- **An original copy of Resident Evil 5 for PC (Steam)**, DirectX 9 version. The game is **not** included.
-- **A PCVR headset with OpenXR.** Tested with **Meta Quest 2**. The mod recognizes Quest, Valve Index, HTC Vive, Windows Mixed Reality and Pico profiles, but only the Quest 2 has been tested.
-- A graphics card with **Vulkan** support.
-
-### 📦 Installation
-
-The installer **has not been released yet**. When it is, it will be on this repository's **Releases** page.
-
-**Download it only from here.** It installs what is needed, keeps a copy of anything it replaces, and comes with an uninstaller that undoes only what was installed, without touching the original game or your save.
-
-### ⚠️ Notice
-
-Fan project, not affiliated with or endorsed by Capcom. Resident Evil is a Capcom trademark. Use at your own risk and **back up your save**.
 
 ---
 
