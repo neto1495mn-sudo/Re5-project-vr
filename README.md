@@ -31,18 +31,6 @@ The story, levels, enemies and co‑op are still the original RE5. What changes 
 - **Quest Move mode:** final tuning and more testing.
 - **Immersive VR mode:** small final tweaks to graphics and characters.
 
-### ✨ Highlights
-
-| | |
-|---|---|
-| 👀 **First person in 3D** | You see through the character's eyes and look around with your head. |
-| 🙌 **Real hands** | Arms and fingers follow your controllers. |
-| 🔫 **Holsters on your body** | Reach for your hip, back, shoulder or chest to take what you need. |
-| 🔁 **Manual reloading** | Take a magazine from your belt, seat it and work the bolt. |
-| 🥊 **Punch and shake interactions** | Punch with your arm, shake the controllers to break free. |
-| 💣 **Throwing** | Throw grenades and eggs with your own arm. |
-| 🛡️ **Comfort first** | Cutscenes and menus go to a flat screen. |
-
 ### 🎮 Controls
 
 Described for **Meta Quest Touch** controllers. Your **gun hand** is the right one with Chris and the left one with Sheva, who is left‑handed. The mod mirrors everything for her.
@@ -114,7 +102,6 @@ It works with **either hand**.
 
 ### 🧍 Moving around
 
-- **Look around** with your head.
 - **Lean** your head and the character bends at the waist, so you can look under a ledge.
 - **Step in your room** and the character walks the same distance.
 
@@ -134,14 +121,7 @@ Prefer to play seated, in third person? **Quest Move mode** is a flat screen lik
 
 ### ⚙️ Mod menu
 
-Press **B + Y together** to open and close it.
-
-| Tab | What it does |
-|---|---|
-| **Camera** | Eye height, eye advance, body lean |
-| **Quest Move** | Turns Quest Move mode on |
-| **Weapons** | Manual reload, weapon feel, holographic sight |
-| **Resolution** | Resolution per eye |
+Press **B + Y together** to open and close it. Tabs: **Camera**, **Quest Move**, **Weapons** and **Resolution**.
 
 ### 📋 Requirements
 
@@ -153,7 +133,7 @@ Press **B + Y together** to open and close it.
 
 The installer **has not been released yet**. When it is, it will be on this repository's **Releases** page.
 
-**Download it only from here.** The installer comes with an uninstaller that undoes only what was installed, without touching your save.
+**Download it only from here.**
 
 ### ⚠️ Notice
 
@@ -174,18 +154,6 @@ A história, as fases, os inimigos e o co‑op continuam sendo os do RE5 origina
 - **Testes com outros headsets** além do Quest 2.
 - **Modo Quest Move:** ajustes finais e mais testes.
 - **Modo VR imersivo:** pequenos ajustes finais em gráficos e personagens.
-
-### ✨ Destaques
-
-| | |
-|---|---|
-| 👀 **Primeira pessoa em 3D** | Você vê pelos olhos do personagem e olha em volta com a cabeça. |
-| 🙌 **Mãos de verdade** | Braços e dedos acompanham os seus controles. |
-| 🔫 **Coldres no corpo** | Leve a mão ao quadril, às costas, ao ombro ou ao peito para pegar o que precisa. |
-| 🔁 **Recarga manual** | Pegue um pente no cinto, encaixe e puxe o ferrolho. |
-| 🥊 **Interações de soco e balanço** | Dê o soco com o braço e balance os controles para se soltar. |
-| 💣 **Arremesso** | Jogue granadas e ovos com o próprio braço. |
-| 🛡️ **Conforto em primeiro lugar** | Cenas e menus vão para uma tela plana. |
 
 ### 🎮 Controles
 
@@ -258,7 +226,6 @@ Funciona com **qualquer uma das duas mãos**.
 
 ### 🧍 Movimento
 
-- **Olhe em volta** com a cabeça.
 - **Incline** a cabeça e o personagem dobra o corpo, para você olhar embaixo de um lugar alto.
 - **Dê passos no seu quarto** e o personagem anda a mesma distância.
 
@@ -278,14 +245,7 @@ Prefere jogar sentado, em terceira pessoa? O **Modo Quest Move** é uma tela pla
 
 ### ⚙️ Menu do mod
 
-Aperte **B + Y juntos** para abrir e fechar.
-
-| Aba | O que faz |
-|---|---|
-| **Câmera** | Altura dos olhos, avanço dos olhos, inclinação do corpo |
-| **Quest Move** | Liga o modo Quest Move |
-| **Armas** | Recarga manual, sensação da arma, mira holográfica |
-| **Resolução** | Resolução por olho |
+Aperte **B + Y juntos** para abrir e fechar. Abas: **Câmera**, **Quest Move**, **Armas** e **Resolução**.
 
 ### 📋 Requisitos
 
@@ -297,7 +257,7 @@ Aperte **B + Y juntos** para abrir e fechar.
 
 O instalador **ainda não foi lançado**. Quando sair, estará na página **Releases** deste repositório.
 
-**Baixe somente daqui.** O instalador vem com um desinstalador que desfaz só o que foi instalado, sem tocar no seu save.
+**Baixe somente daqui.**
 
 ### ⚠️ Aviso
 
