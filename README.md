@@ -29,7 +29,7 @@ Author's estimate.
 
 | Part | Progress | |
 |---|---|---|
-| **Overall project** | `█████████▌` | **95%** |
+| **Game in VR** | `█████████░` | **92%** |
 | **Quest Move mode** | `███████░░░` | **70%** |
 
 **What is still missing:**
@@ -235,7 +235,7 @@ Estimativa do autor.
 
 | Parte | Progresso | |
 |---|---|---|
-| **Projeto geral** | `█████████▌` | **95%** |
+| **Jogo em VR** | `█████████░` | **92%** |
 | **Modo Quest Move** | `███████░░░` | **70%** |
 
 **O que ainda falta:**
