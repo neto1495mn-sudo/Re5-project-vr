@@ -27,12 +27,9 @@ It is still RE5: the story, levels, enemies, damage and partner AI are the origi
 
 ### 🚧 What is still missing
 
-- Releasing the **installer**.
-- **Sniper scopes**: zoom through the lens.
-- **Bolt guide circle** on the remaining weapons.
-- **Camera** that sometimes ends up facing the wrong way on certain game camera changes.
-- **Quest Move mode**: final tuning and more testing.
-- Testing with **headsets other than the Quest 2**.
+- **Testing with headsets other than the Quest 2.**
+- **Quest Move mode:** final tuning and more testing.
+- **Immersive VR mode:** small final tweaks to graphics and characters.
 
 ### ✨ What it does
 
@@ -224,12 +221,9 @@ O jogo continua sendo o RE5: a história, as fases, os inimigos, o dano e o parc
 
 ### 🚧 O que ainda falta
 
-- Lançar o **instalador**.
-- **Luneta das snipers**: zoom pela lente.
-- **Círculo-guia do ferrolho** nas demais armas.
-- **Câmera** que às vezes fica virada para o lado errado em certas trocas de câmera do jogo.
-- **Modo Quest Move**: ajustes finais e mais testes.
-- Testes com **outros headsets** além do Quest 2.
+- **Testes com outros headsets** além do Quest 2.
+- **Modo Quest Move:** ajustes finais e mais testes.
+- **Modo VR imersivo:** pequenos ajustes finais em gráficos e personagens.
 
 ### Sumário
 
