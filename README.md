@@ -269,6 +269,6 @@ Projeto de fã, sem ligação com a Capcom. Resident Evil é marca da Capcom. Us
 
 **RE5 Project VR** · by **Neto1495**
 
-[License](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+[Third-party notices](THIRD-PARTY-NOTICES.md)
 
 </div>
