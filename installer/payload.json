@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.9.0",
   "launcher": "re5vr-launcher.exe",
   "files": [
     {
@@ -20,23 +20,23 @@
     },
     {
       "src": "payload/re5vr_soco.png",
-      "dest": "re5vr_soco.png"
+      "dest": "re5vr\\re5vr_soco.png"
     },
     {
       "src": "payload/re5vr_qte_left.png",
-      "dest": "re5vr_qte_left.png"
+      "dest": "re5vr\\re5vr_qte_left.png"
     },
     {
       "src": "payload/re5vr_qte_right.png",
-      "dest": "re5vr_qte_right.png"
+      "dest": "re5vr\\re5vr_qte_right.png"
     },
     {
       "src": "payload/re5vr_qte_ring.png",
-      "dest": "re5vr_qte_ring.png"
+      "dest": "re5vr\\re5vr_qte_ring.png"
     },
     {
       "src": "payload/re5vr_qte_smoke.png",
-      "dest": "re5vr_qte_smoke.png"
+      "dest": "re5vr\\re5vr_qte_smoke.png"
     },
     {
       "src": "payload/re5vr-launcher.exe",
@@ -44,49 +44,63 @@
     },
     {
       "src": "payload/re5vr_inv_silhouette.png",
-      "dest": "re5vr_inv_silhouette.png"
+      "dest": "re5vr\\re5vr_inv_silhouette.png"
     },
     {
       "src": "payload/re5vr_inv_slot.png",
-      "dest": "re5vr_inv_slot.png"
+      "dest": "re5vr\\re5vr_inv_slot.png"
     },
     {
       "src": "payload/re5vr_inv_error.wav",
-      "dest": "re5vr_inv_error.wav"
+      "dest": "re5vr\\re5vr_inv_error.wav"
     },
     {
       "src": "payload/re5vr_m92f_dryfire.wav",
-      "dest": "re5vr_m92f_dryfire.wav"
+      "dest": "re5vr\\re5vr_m92f_dryfire.wav"
     },
     {
       "src": "payload/re5vr_m92f_magin.wav",
-      "dest": "re5vr_m92f_magin.wav"
+      "dest": "re5vr\\re5vr_m92f_magin.wav"
     },
     {
       "src": "payload/re5vr_m92f_magout.wav",
-      "dest": "re5vr_m92f_magout.wav"
+      "dest": "re5vr\\re5vr_m92f_magout.wav"
     },
     {
       "src": "payload/re5vr_m92f_slideback.wav",
-      "dest": "re5vr_m92f_slideback.wav"
+      "dest": "re5vr\\re5vr_m92f_slideback.wav"
     },
     {
       "src": "payload/re5vr_m92f_slidepull.wav",
-      "dest": "re5vr_m92f_slidepull.wav"
+      "dest": "re5vr\\re5vr_m92f_slidepull.wav"
     },
     {
       "src": "payload/re5vr_m92f_sliderelease.wav",
-      "dest": "re5vr_m92f_sliderelease.wav"
+      "dest": "re5vr\\re5vr_m92f_sliderelease.wav"
     },
     {
       "src": "payload/re5vr_SOUNDS_CREDITS.txt",
-      "dest": "re5vr_SOUNDS_CREDITS.txt"
+      "dest": "re5vr\\re5vr_SOUNDS_CREDITS.txt"
+    },
+    {
+      "src": "payload/steam_appid.txt",
+      "dest": "steam_appid.txt",
+      "preserve": true
+    },
+    {
+      "src": "payload/re5vr.ini",
+      "dest": "re5vr.ini",
+      "preserve": true,
+      "userdata": true
     }
   ],
   "extras": [
     "re5vr.log",
-    "re5vr.ini",
     "re5vr_relatorio.txt",
-    "re5vr_relatorio.old"
+    "re5vr_relatorio.old",
+    "re5dx9_d3d9.log"
+  ],
+  "dataextras": [
+    "re5vr.ini"
   ]
 }

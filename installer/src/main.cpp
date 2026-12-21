@@ -34,7 +34,10 @@ const Text kBrowse = {L"Procurar...", L"Browse..."};
 const Text kInstall = {L"Instalar", L"Install"};
 const Text kUpdate = {L"Atualizar", L"Update"};
 const Text kUninstall = {L"Desinstalar", L"Uninstall"};
-const Text kRemoveData = {L"Remover também configurações e logs", L"Also remove settings and logs"};
+const Text kRemoveData = {L"Remover também as minhas configurações", L"Also remove my settings"};
+const Text kMem4gb = {L"Liberar 4 GB de memória para o jogo (recomendado)", L"Give the game 4 GB of memory (recommended)"};
+const Text kDoneNo4gb = {L"Instalado, mas não consegui liberar os 4 GB de memória do jogo. O resto funciona; a imagem fica menos nítida.",
+                         L"Installed, but the 4 GB memory step failed. Everything else works; the picture is less sharp."};
 const Text kFoundSteam = {L"Jogo encontrado na Steam. Confira a pasta e clique em Instalar.",
                           L"Game found on Steam. Check the folder and click Install."};
 const Text kNotFound = {L"Não achei o jogo na Steam. Clique em Procurar e escolha a pasta onde está o re5dx9.exe.",
@@ -247,17 +250,22 @@ struct Entry {
     bool backedUp = false;
     bool userdata = false;
 };
+struct Patch {  // the one change made to the game's own exe: the "4 GB" flag (and the checksum that goes with it)
+    bool valid = false;
+    unsigned origFlags = 0, origSum = 0, newSum = 0;
+};
 struct Record {
+    Patch patch;
     std::wstring version;
     std::vector<Entry> files;
     std::wstring link;
     bool valid = false;
 };
 
-std::wstring DataDir(const std::wstring& game) { return Join(game, L"RE5ProjectVR"); }
+std::wstring DataDir(const std::wstring& game) { return Join(game, L"re5vr"); }   // the mod's own subfolder: pictures, sounds, the install record
 std::wstring RecordPath(const std::wstring& game) { return Join(DataDir(game), L"install.dat"); }
 std::wstring BackupPath(const std::wstring& game, const std::wstring& rel) { return Join(Join(DataDir(game), L"backup"), rel); }
-std::wstring UninstallExe(const std::wstring& game) { return Join(DataDir(game), L"RE5ProjectVR-Uninstall.exe"); }
+std::wstring UninstallExe(const std::wstring& game) { return Join(game, L"RE5ProjectVR-Uninstall.exe"); }   // in the game folder itself
 
 std::vector<std::string> Split(const std::string& s, char sep) {
     std::vector<std::string> out;
@@ -286,6 +294,11 @@ Record LoadRecord(const std::wstring& game) {
             r.files.push_back({FromUtf8(f[1]), f[2], f[3] == "1", f[4] == "1"});
         } else if (f.size() >= 2 && f[0] == "l") {
             r.link = FromUtf8(f[1]);
+        } else if (f.size() >= 4 && f[0] == "p") {
+            r.patch.valid = true;
+            r.patch.origFlags = (unsigned)strtoul(f[1].c_str(), nullptr, 10);
+            r.patch.origSum = (unsigned)strtoul(f[2].c_str(), nullptr, 10);
+            r.patch.newSum = (unsigned)strtoul(f[3].c_str(), nullptr, 10);
         }
     }
     return r;
@@ -295,6 +308,8 @@ bool SaveRecord(const std::wstring& game, const Record& r) {
     std::string t = "v|" + ToUtf8(r.version) + "\n";
     for (const Entry& e : r.files)
         t += "f|" + ToUtf8(e.rel) + "|" + e.sha + "|" + (e.backedUp ? "1" : "0") + "|" + (e.userdata ? "1" : "0") + "\n";
+    if (r.patch.valid)
+        t += "p|" + std::to_string(r.patch.origFlags) + "|" + std::to_string(r.patch.origSum) + "|" + std::to_string(r.patch.newSum) + "\n";
     if (!r.link.empty()) t += "l|" + ToUtf8(r.link) + "\n";
     return WriteAtomic(RecordPath(game), t.data(), t.size());
 }
@@ -393,7 +408,101 @@ bool GetPayload(int id, const uint8_t*& data, size_t& size) {
     return data != nullptr;
 }
 
-bool Install(const std::wstring& game, std::wstring& err) {
+
+// ---------------------------------------------------------------- the 4 GB flag
+// A 32-bit exe without IMAGE_FILE_LARGE_ADDRESS_AWARE gets only 2 GB of memory. The mod needs more to draw a sharp picture
+// (it caps itself to 5 MP otherwise) and the game can run out of memory. The flag is one bit in the PE header, plus the
+// header checksum that follows it. The original bytes go into the install record and the whole exe into re5vr\backup.
+constexpr WORD kLaaBit = 0x0020;
+
+bool PeFields(const std::vector<uint8_t>& b, size_t& flagsOff, size_t& sumOff) {
+    if (b.size() < 0x200 || b[0] != 'M' || b[1] != 'Z') return false;
+    const size_t nt = *reinterpret_cast<const uint32_t*>(&b[0x3C]);
+    if (nt + 100 > b.size() || memcmp(&b[nt], "PE\0\0", 4) != 0) return false;
+    if (*reinterpret_cast<const uint16_t*>(&b[nt + 4]) != 0x014C) return false;   // 32-bit x86 only
+    if (*reinterpret_cast<const uint16_t*>(&b[nt + 24]) != 0x010B) return false;  // PE32
+    flagsOff = nt + 22;
+    sumOff = nt + 88;
+    return true;
+}
+
+uint32_t PeChecksum(const std::vector<uint8_t>& b, size_t sumOff) {
+    uint32_t s = 0;
+    const size_t n = b.size();
+    for (size_t i = 0; i + 1 < n; i += 2) {
+        if (i == sumOff || i == sumOff + 2) continue;
+        s += (uint32_t)b[i] | ((uint32_t)b[i + 1] << 8);
+        s = (s & 0xFFFF) + (s >> 16);
+    }
+    if (n & 1) { s += b[n - 1]; s = (s & 0xFFFF) + (s >> 16); }
+    s = (s & 0xFFFF) + (s >> 16);
+    return s + (uint32_t)n;
+}
+
+enum class Laa { NotPe, Already, Needs };
+
+Laa LaaState(const std::wstring& game) {
+    HANDLE h = CreateFileW(Join(game, L"re5dx9.exe").c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return Laa::NotPe;
+    std::vector<uint8_t> head(4096);
+    DWORD got = 0;
+    ReadFile(h, head.data(), (DWORD)head.size(), &got, nullptr);
+    CloseHandle(h);
+    head.resize(got);
+    if (head.size() >= 0x200 && head[0] == 'M') {   // PeFields wants the fields, not the whole file: they sit in the first 4 KB
+        const size_t nt = *reinterpret_cast<const uint32_t*>(&head[0x3C]);
+        if (nt + 100 <= head.size() && memcmp(&head[nt], "PE\0\0", 4) == 0 && *reinterpret_cast<const uint16_t*>(&head[nt + 4]) == 0x014C)
+            return (*reinterpret_cast<const uint16_t*>(&head[nt + 22]) & kLaaBit) ? Laa::Already : Laa::Needs;
+    }
+    return Laa::NotPe;
+}
+
+bool ApplyLaa(const std::wstring& game, Patch& out) {
+    const std::wstring exe = Join(game, L"re5dx9.exe");
+    std::vector<uint8_t> b;
+    size_t fo = 0, so = 0;
+    if (!ReadAll(exe, b) || !PeFields(b, fo, so)) { Log(L"4 GB: re5dx9.exe is not a 32-bit PE - left alone"); return false; }
+    WORD flags = *reinterpret_cast<WORD*>(&b[fo]);
+    if (flags & kLaaBit) return true;   // nothing to do, and nothing to undo later
+    const uint32_t origSum = *reinterpret_cast<uint32_t*>(&b[so]);
+    const std::wstring bak = BackupPath(game, L"re5dx9.exe");
+    if (!Exists(bak)) {
+        EnsureDir(ParentDir(bak));
+        if (!WriteAtomic(bak, b.data(), b.size())) { Log(L"4 GB: cannot write the backup of re5dx9.exe - left alone"); return false; }
+    }
+    *reinterpret_cast<WORD*>(&b[fo]) = flags | kLaaBit;
+    const uint32_t newSum = PeChecksum(b, so);
+    *reinterpret_cast<uint32_t*>(&b[so]) = newSum;
+    if (!WriteAtomic(exe, b.data(), b.size())) { Log(L"4 GB: cannot write re5dx9.exe"); return false; }
+    out.valid = true;
+    out.origFlags = flags;
+    out.origSum = origSum;
+    out.newSum = newSum;
+    Log(L"4 GB: flag set in re5dx9.exe (checksum %08X -> %08X)", origSum, newSum);
+    return true;
+}
+
+// Puts the two original values back, but only on the exe we changed: if Steam has replaced it since, it is not touched.
+bool RevertLaa(const std::wstring& game, const Patch& p) {
+    if (!p.valid) return true;
+    const std::wstring exe = Join(game, L"re5dx9.exe");
+    std::vector<uint8_t> b;
+    size_t fo = 0, so = 0;
+    if (!ReadAll(exe, b) || !PeFields(b, fo, so)) return false;
+    if (!(*reinterpret_cast<WORD*>(&b[fo]) & kLaaBit) || *reinterpret_cast<uint32_t*>(&b[so]) != p.newSum) {
+        Log(L"4 GB: re5dx9.exe is not the one we changed - left alone");
+        return true;
+    }
+    *reinterpret_cast<WORD*>(&b[fo]) = (WORD)p.origFlags;
+    *reinterpret_cast<uint32_t*>(&b[so]) = p.origSum;
+    const bool ok = WriteAtomic(exe, b.data(), b.size());
+    Log(ok ? L"4 GB: re5dx9.exe put back as it was" : L"4 GB: cannot put re5dx9.exe back");
+    return ok;
+}
+
+bool g_laaFailed = false;
+
+bool Install(const std::wstring& game, std::wstring& err, bool want4gb = true) {
     if (!IsGameFolder(game)) { err = T(kBadFolder); return false; }
     if (GameRunning()) { err = T(kRunning); return false; }
     Log(L"install into %s", game.c_str());
@@ -404,7 +513,7 @@ bool Install(const std::wstring& game, std::wstring& err) {
 
     Record rec;
     rec.version = kVersion;
-    if (!EnsureDir(DataDir(game))) { err = L"cannot create the RE5ProjectVR folder"; return false; }
+    if (!EnsureDir(DataDir(game))) { err = L"cannot create the re5vr folder"; return false; }
 
     bool ok = true;
     for (const PayloadItem& p : kPayload) {
@@ -487,6 +596,21 @@ bool Install(const std::wstring& game, std::wstring& err) {
     } else {
         rec.link = old.link;
     }
+    rec.patch = old.patch;
+    g_laaFailed = false;
+    if (ok) {
+        const Laa st = LaaState(game);
+        if (want4gb && st == Laa::Needs) {
+            Patch np;
+            if (ApplyLaa(game, np)) rec.patch = np;
+            else g_laaFailed = true;
+        } else if (!want4gb && old.patch.valid) {
+            RevertLaa(game, old.patch);   // the user turned it off on an update
+            rec.patch = Patch();
+        } else if (st == Laa::Needs) {
+            rec.patch = Patch();          // Steam gave the original exe back and the user did not ask again
+        }
+    }
     if (!SaveRecord(game, rec)) { err = L"cannot save the install record"; ok = false; }
     if (ok) RegisterUninstall(game);
     Log(ok ? L"install done" : L"install failed: %s", err.c_str());
@@ -501,7 +625,7 @@ void RemoveEmptyParents(std::wstring dir, const std::wstring& game) {
     }
 }
 
-bool DeleteTree(const std::wstring& dir) {  // only ever called on our own RE5ProjectVR\backup folder
+bool DeleteTree(const std::wstring& dir) {  // only ever called on our own re5vr\backup and re5vr\update folders
     WIN32_FIND_DATAW fd;
     HANDLE h = FindFirstFileW(Join(dir, L"*").c_str(), &fd);
     if (h != INVALID_HANDLE_VALUE) {
@@ -522,6 +646,7 @@ bool Uninstall(const std::wstring& game, bool removeData, std::wstring& err) {
     if (!rec.valid) { err = T(kNotInstalled); return false; }
     if (GameRunning()) { err = T(kRunning); return false; }
     Log(L"uninstall from %s (remove settings: %d)", game.c_str(), removeData ? 1 : 0);
+    if (rec.patch.valid && !RevertLaa(game, rec.patch)) { err = L"cannot put re5dx9.exe back as it was"; return false; }
 
     for (const Entry& e : rec.files) {
         const std::wstring dest = Join(game, e.rel);
@@ -531,8 +656,22 @@ bool Uninstall(const std::wstring& game, bool removeData, std::wstring& err) {
         RemoveEmptyParents(ParentDir(dest), game);
         Log(L"removed %s%s", e.rel.c_str(), e.backedUp ? L" (original restored)" : L"");
     }
+    for (const wchar_t* const* x = kExtras; *x; ++x) {  // logs and reports the mod and DXVK wrote: always removed
+        DeleteFileW(Join(game, *x).c_str());
+        Log(L"removed extra %s", *x);
+    }
+    {   // the mod keeps one log per game session in <game>\logs; only its own files go, and the folder if that leaves it empty
+        const std::wstring ld = Join(game, L"logs");
+        WIN32_FIND_DATAW fd;
+        HANDLE h = FindFirstFileW(Join(ld, L"re5vr_*.log").c_str(), &fd);
+        if (h != INVALID_HANDLE_VALUE) {
+            do { DeleteFileW(Join(ld, fd.cFileName).c_str()); } while (FindNextFileW(h, &fd));
+            FindClose(h);
+        }
+        RemoveDirectoryW(ld.c_str());  // fails, and does nothing, if anything else is in there
+    }
     if (removeData)
-        for (const wchar_t* const* x = kExtras; *x; ++x) {
+        for (const wchar_t* const* x = kDataExtras; *x; ++x) {
             DeleteFileW(Join(game, *x).c_str());
             Log(L"removed extra %s", *x);
         }
@@ -541,6 +680,9 @@ bool Uninstall(const std::wstring& game, bool removeData, std::wstring& err) {
 
     DeleteTree(BackupPath(game, L""));
     DeleteFileW(RecordPath(game).c_str());
+    DeleteTree(Join(DataDir(game), L"update"));  // what the launcher's updater leaves behind
+    DeleteFileW(Join(DataDir(game), L"update.log").c_str());
+    DeleteFileW(Join(DataDir(game), L"launcher-version.txt").c_str());
     const std::wstring un = UninstallExe(game);
     for (int i = 0; i < 20 && Exists(un); ++i) {  // the uninstaller that launched us may still be closing
         if (!DeleteFileW(un.c_str())) Sleep(250);
@@ -580,7 +722,7 @@ void DeleteSelfLater() {
 }
 
 // ---------------------------------------------------------------- window
-HWND g_wnd, g_edit, g_status, g_btnInstall, g_btnUninstall, g_chkData, g_btnBrowse;
+HWND g_wnd, g_edit, g_status, g_btnInstall, g_btnUninstall, g_chkData, g_btnBrowse, g_chk4gb;
 HFONT g_font, g_fontBig;
 
 std::wstring EditPath() {
@@ -602,6 +744,13 @@ void Refresh() {
     EnableWindow(g_btnUninstall, r.valid);
     ShowWindow(g_btnUninstall, r.valid ? SW_SHOW : SW_HIDE);
     ShowWindow(g_chkData, r.valid ? SW_SHOW : SW_HIDE);
+    ShowWindow(g_chk4gb, valid ? SW_SHOW : SW_HIDE);
+    if (valid) {
+        const Laa st = LaaState(dir);
+        if (r.patch.valid && st == Laa::Already) { SendMessageW(g_chk4gb, BM_SETCHECK, BST_CHECKED, 0); EnableWindow(g_chk4gb, TRUE); }
+        else if (st == Laa::Already) { SendMessageW(g_chk4gb, BM_SETCHECK, BST_CHECKED, 0); EnableWindow(g_chk4gb, FALSE); }  // was already so
+        else EnableWindow(g_chk4gb, st == Laa::Needs);
+    }
     if (r.valid) {
         wchar_t b[256];
         swprintf_s(b, T(kInstalledVer), r.version.c_str());
@@ -640,7 +789,7 @@ HWND Make(const wchar_t* cls, const wchar_t* text, DWORD style, int x, int y, in
     return c;
 }
 
-enum { IDC_EDIT = 1, IDC_BROWSE, IDC_INSTALL, IDC_UNINSTALL, IDC_DATA };
+enum { IDC_EDIT = 1, IDC_BROWSE, IDC_INSTALL, IDC_UNINSTALL, IDC_DATA, IDC_4GB };
 
 LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     switch (m) {
@@ -658,9 +807,12 @@ LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         g_edit = Make(L"EDIT", L"", WS_BORDER | ES_AUTOHSCROLL, 20, 84, 360, 26, IDC_EDIT, g_font);
         g_btnBrowse = Make(L"BUTTON", T(kBrowse), BS_PUSHBUTTON, 388, 83, 92, 28, IDC_BROWSE, g_font);
         g_status = Make(L"STATIC", L"", 0, 20, 124, 460, 44, 0, g_font);
-        g_chkData = Make(L"BUTTON", T(kRemoveData), BS_AUTOCHECKBOX, 20, 172, 460, 22, IDC_DATA, g_font);
-        g_btnInstall = Make(L"BUTTON", T(kInstall), BS_DEFPUSHBUTTON, 250, 206, 110, 32, IDC_INSTALL, g_font);
-        g_btnUninstall = Make(L"BUTTON", T(kUninstall), BS_PUSHBUTTON, 370, 206, 110, 32, IDC_UNINSTALL, g_font);
+        g_chk4gb = Make(L"BUTTON", T(kMem4gb), BS_AUTOCHECKBOX, 20, 170, 460, 22, IDC_4GB, g_font);
+        SendMessageW(g_chk4gb, BM_SETCHECK, BST_CHECKED, 0);
+        g_chkData = Make(L"BUTTON", T(kRemoveData), BS_AUTOCHECKBOX, 20, 194, 460, 22, IDC_DATA, g_font);
+        SendMessageW(g_chkData, BM_SETCHECK, BST_CHECKED, 0);  // a plain uninstall leaves nothing behind
+        g_btnInstall = Make(L"BUTTON", T(kInstall), BS_DEFPUSHBUTTON, 250, 228, 110, 32, IDC_INSTALL, g_font);
+        g_btnUninstall = Make(L"BUTTON", T(kUninstall), BS_PUSHBUTTON, 370, 228, 110, 32, IDC_UNINSTALL, g_font);
         std::wstring found = FindOnSteam();
         SetWindowTextW(g_edit, found.c_str());
         Refresh();
@@ -674,9 +826,9 @@ LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         else if (LOWORD(w) == IDC_INSTALL) {
             std::wstring err;
             SetCursor(LoadCursor(nullptr, IDC_WAIT));
-            bool ok = Install(EditPath(), err);
+            bool ok = Install(EditPath(), err, SendMessageW(g_chk4gb, BM_GETCHECK, 0, 0) == BST_CHECKED);
             Refresh();
-            if (ok) SetStatus(T(kDone));
+            if (ok) SetStatus(g_laaFailed ? T(kDoneNo4gb) : T(kDone));
             else {
                 wchar_t b[512];
                 swprintf_s(b, T(kFail), err.c_str());
@@ -686,7 +838,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
             const bool data = SendMessageW(g_chkData, BM_GETCHECK, 0, 0) == BST_CHECKED;
             std::wstring game = EditPath();
             const std::wstring me = SelfPath();
-            if (_wcsnicmp(me.c_str(), DataDir(game).c_str(), DataDir(game).size()) == 0) {  // running from inside the folder
+            if (_wcsicmp(ParentDir(me).c_str(), game.c_str()) == 0) {  // running from inside the game folder
                 if (GameRunning()) { SetStatus(T(kRunning)); return 0; }
                 if (RelaunchFromTemp(game, data, false)) DestroyWindow(h);
                 return 0;
@@ -717,7 +869,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     INITCOMMONCONTROLSEX icc = {sizeof(icc), ICC_STANDARD_CLASSES};
     InitCommonControlsEx(&icc);
 
-    bool silent = false, uninstall = false, run = false, removeData = false;
+    bool silent = false, uninstall = false, run = false, removeData = false, want4gb = true;
     std::wstring dir;
     int argc = 0;
     wchar_t** argv = CommandLineToArgvW(GetCommandLineW(), &argc);
@@ -727,6 +879,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         else if (_wcsicmp(a.c_str(), L"/uninstall") == 0) uninstall = true;
         else if (_wcsicmp(a.c_str(), L"/uninstall-run") == 0) { uninstall = true; run = true; }
         else if (_wcsicmp(a.c_str(), L"/removedata") == 0) removeData = true;
+        else if (_wcsicmp(a.c_str(), L"/no4gb") == 0) want4gb = false;
         else if (_wcsnicmp(a.c_str(), L"/D=", 3) == 0) dir = a.substr(3);
         else if (_wcsnicmp(a.c_str(), L"/desktop=", 9) == 0) g_desktopOverride = a.substr(9);
         else if (_wcsnicmp(a.c_str(), L"/log=", 5) == 0) g_logPath = a.substr(5);
@@ -743,12 +896,12 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         // from the command line, or from "Apps > Installed apps"
         if (dir.empty()) {
             std::wstring self = SelfPath();
-            dir = ParentDir(ParentDir(self));  // <game>\RE5ProjectVR\RE5ProjectVR-Uninstall.exe
+            dir = ParentDir(self);  // <game>\RE5ProjectVR-Uninstall.exe
             if (run) dir.clear();
         }
         if (dir.empty() || !LoadRecord(dir).valid) return 3;
         const std::wstring me = SelfPath();
-        const bool inside = _wcsnicmp(me.c_str(), DataDir(dir).c_str(), DataDir(dir).size()) == 0;
+        const bool inside = _wcsicmp(ParentDir(me).c_str(), dir.c_str()) == 0;
         if (inside && !run && silent) return RelaunchFromTemp(dir, removeData, true) ? 0 : 1;
         // not silent and not the temp copy: fall through to the window, which has the settings checkbox
         if (run || silent) {
@@ -765,17 +918,18 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         std::wstring err;
         if (!IsGameFolder(dir)) return 3;
         if (GameRunning()) return 2;
-        return Install(dir, err) ? 0 : 1;
+        return Install(dir, err, want4gb) ? 0 : 1;
     }
 
     WNDCLASSW wc = {};
     wc.lpfnWndProc = WndProc;
     wc.hInstance = inst;
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
+    wc.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1));   // the window and the taskbar show the app icon too
     wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
     wc.lpszClassName = L"RE5ProjectVRSetup";
     RegisterClassW(&wc);
-    RECT rc = {0, 0, 500, 256};
+    RECT rc = {0, 0, 500, 278};
     AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU, FALSE);
     HWND w = CreateWindowW(wc.lpszClassName, T(kTitle), WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_VISIBLE, CW_USEDEFAULT,
                            CW_USEDEFAULT, rc.right - rc.left, rc.bottom - rc.top, nullptr, nullptr, inst, nullptr);

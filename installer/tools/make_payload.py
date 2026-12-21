@@ -21,11 +21,13 @@ for i, f in enumerate(cfg['files']):
 
 open(os.path.join(out, 'payload.rc'), 'w').write('\n'.join(rc) + '\n')
 extras = ', '.join('L"%s"' % e for e in cfg.get('extras', []))
+dextras = ', '.join('L"%s"' % e for e in cfg.get('dataextras', []))
 open(os.path.join(out, 'payload_table.inc'), 'w').write(
     'constexpr const wchar_t* kVersion = L"%s";\n'
     'constexpr const wchar_t* kLauncher = L"%s";\n'
     'constexpr const wchar_t* kExtras[] = {%s%s};\n'
+    'constexpr const wchar_t* kDataExtras[] = {%s%s};\n'
     'struct PayloadItem { int id; const wchar_t* dest; const char* sha; bool preserve; bool userdata; };\n'
     'constexpr PayloadItem kPayload[] = {\n%s\n};\n' % (
-        cfg['version'], cfg.get('launcher', ''), extras, ', nullptr' if extras else 'nullptr', '\n'.join(inc)))
+        cfg['version'], cfg.get('launcher', ''), extras, ', nullptr' if extras else 'nullptr', dextras, ', nullptr' if dextras else 'nullptr', '\n'.join(inc)))
 print('payload ok:', len(cfg['files']), 'files')
