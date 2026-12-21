@@ -17,13 +17,19 @@
 
 ---
 
+[![RE5 Project VR — gameplay video](https://img.youtube.com/vi/YMwNJ3mU8lw/maxresdefault.jpg)](https://www.youtube.com/watch?v=YMwNJ3mU8lw)
+
+*Click the image to watch the video on YouTube · Clique na imagem para assistir ao vídeo no YouTube.*
+
+---
+
 ## 🇺🇸 English
 
 **RE5 Project VR** turns Resident Evil 5 on PC into a first‑person VR game. You aim with your controllers, draw weapons from your body, reload with your own hands and fight with your own movement.
 
 The story, levels, enemies and co‑op are still the original RE5. What changes is how you play it.
 
-> 🚧 **Work in progress.** The installer has not been released yet.
+> 🚧 **Work in progress.** Version **0.9.0** is out: download the installer from the [Releases](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest) page.
 
 ### 🚧 What is still missing
 
@@ -131,7 +137,7 @@ Press **B + Y together** to open and close it. Tabs: **Camera**, **Quest Move**,
 
 ### 📦 Installation
 
-The installer **has not been released yet**. When it is, it will be on this repository's **Releases** page.
+Download **RE5ProjectVR-Setup.exe** from this repository's [**Releases**](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest) page and run it.
 
 **Download it only from here.**
 
@@ -147,7 +153,7 @@ Fan project, not affiliated with or endorsed by Capcom. Resident Evil is a Capco
 
 A história, as fases, os inimigos e o co‑op continuam sendo os do RE5 original. O que muda é como você joga.
 
-> 🚧 **Projeto em desenvolvimento.** O instalador ainda não foi lançado.
+> 🚧 **Projeto em desenvolvimento.** A versão **0.9.0** já saiu: baixe o instalador na página [Releases](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest).
 
 ### 🚧 O que ainda falta
 
@@ -255,7 +261,7 @@ Aperte **B + Y juntos** para abrir e fechar. Abas: **Câmera**, **Quest Move**, 
 
 ### 📦 Instalação
 
-O instalador **ainda não foi lançado**. Quando sair, estará na página **Releases** deste repositório.
+Baixe o **RE5ProjectVR-Setup.exe** na página [**Releases**](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest) deste repositório e execute.
 
 **Baixe somente daqui.**
 
