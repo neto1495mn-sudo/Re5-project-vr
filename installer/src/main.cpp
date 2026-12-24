@@ -35,7 +35,6 @@ const Text kInstall = {L"Instalar", L"Install"};
 const Text kUpdate = {L"Atualizar", L"Update"};
 const Text kUninstall = {L"Desinstalar", L"Uninstall"};
 const Text kRemoveData = {L"Remover também as minhas configurações", L"Also remove my settings"};
-const Text kMem4gb = {L"Liberar 4 GB de memória para o jogo (recomendado)", L"Give the game 4 GB of memory (recommended)"};
 const Text kDoneNo4gb = {L"Instalado, mas não consegui liberar os 4 GB de memória do jogo. O resto funciona; a imagem fica menos nítida.",
                          L"Installed, but the 4 GB memory step failed. Everything else works; the picture is less sharp."};
 const Text kFoundSteam = {L"Jogo encontrado na Steam. Confira a pasta e clique em Instalar.",
@@ -502,7 +501,7 @@ bool RevertLaa(const std::wstring& game, const Patch& p) {
 
 bool g_laaFailed = false;
 
-bool Install(const std::wstring& game, std::wstring& err, bool want4gb = true) {
+bool Install(const std::wstring& game, std::wstring& err) {
     if (!IsGameFolder(game)) { err = T(kBadFolder); return false; }
     if (GameRunning()) { err = T(kRunning); return false; }
     Log(L"install into %s", game.c_str());
@@ -547,6 +546,15 @@ bool Install(const std::wstring& game, std::wstring& err, bool want4gb = true) {
             }
             backedUp = true;
             Log(L"backed up %s", rel.c_str());
+        }
+        // A settings file we are about to replace (the shipped settings always win): keep a copy of the player's.
+        if (p.userdata && exists && owned) {
+            const std::wstring old_copy = BackupPath(game, rel) + L".anterior";
+            std::vector<uint8_t> cur;
+            if (ReadAll(dest, cur) && Sha256Hex(cur.data(), cur.size()) != p.sha) {
+                if (EnsureDir(ParentDir(old_copy)) && WriteAtomic(old_copy, cur.data(), cur.size())) Log(L"saved a copy of %s", rel.c_str());
+                else Log(L"could not save a copy of %s", rel.c_str());
+            }
         }
         if (!WriteAtomic(dest, data, size)) {
             err = L"cannot write " + rel + L" (error " + std::to_wstring(GetLastError()) + L")";
@@ -600,15 +608,10 @@ bool Install(const std::wstring& game, std::wstring& err, bool want4gb = true) {
     g_laaFailed = false;
     if (ok) {
         const Laa st = LaaState(game);
-        if (want4gb && st == Laa::Needs) {
+        if (st == Laa::Needs) {   // always: the game needs the 4 GB
             Patch np;
             if (ApplyLaa(game, np)) rec.patch = np;
             else g_laaFailed = true;
-        } else if (!want4gb && old.patch.valid) {
-            RevertLaa(game, old.patch);   // the user turned it off on an update
-            rec.patch = Patch();
-        } else if (st == Laa::Needs) {
-            rec.patch = Patch();          // Steam gave the original exe back and the user did not ask again
         }
     }
     if (!SaveRecord(game, rec)) { err = L"cannot save the install record"; ok = false; }
@@ -722,7 +725,7 @@ void DeleteSelfLater() {
 }
 
 // ---------------------------------------------------------------- window
-HWND g_wnd, g_edit, g_status, g_btnInstall, g_btnUninstall, g_chkData, g_btnBrowse, g_chk4gb;
+HWND g_wnd, g_edit, g_status, g_btnInstall, g_btnUninstall, g_chkData, g_btnBrowse;
 HFONT g_font, g_fontBig;
 
 std::wstring EditPath() {
@@ -744,13 +747,6 @@ void Refresh() {
     EnableWindow(g_btnUninstall, r.valid);
     ShowWindow(g_btnUninstall, r.valid ? SW_SHOW : SW_HIDE);
     ShowWindow(g_chkData, r.valid ? SW_SHOW : SW_HIDE);
-    ShowWindow(g_chk4gb, valid ? SW_SHOW : SW_HIDE);
-    if (valid) {
-        const Laa st = LaaState(dir);
-        if (r.patch.valid && st == Laa::Already) { SendMessageW(g_chk4gb, BM_SETCHECK, BST_CHECKED, 0); EnableWindow(g_chk4gb, TRUE); }
-        else if (st == Laa::Already) { SendMessageW(g_chk4gb, BM_SETCHECK, BST_CHECKED, 0); EnableWindow(g_chk4gb, FALSE); }  // was already so
-        else EnableWindow(g_chk4gb, st == Laa::Needs);
-    }
     if (r.valid) {
         wchar_t b[256];
         swprintf_s(b, T(kInstalledVer), r.version.c_str());
@@ -789,7 +785,7 @@ HWND Make(const wchar_t* cls, const wchar_t* text, DWORD style, int x, int y, in
     return c;
 }
 
-enum { IDC_EDIT = 1, IDC_BROWSE, IDC_INSTALL, IDC_UNINSTALL, IDC_DATA, IDC_4GB };
+enum { IDC_EDIT = 1, IDC_BROWSE, IDC_INSTALL, IDC_UNINSTALL, IDC_DATA };
 
 LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     switch (m) {
@@ -807,9 +803,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         g_edit = Make(L"EDIT", L"", WS_BORDER | ES_AUTOHSCROLL, 20, 84, 360, 26, IDC_EDIT, g_font);
         g_btnBrowse = Make(L"BUTTON", T(kBrowse), BS_PUSHBUTTON, 388, 83, 92, 28, IDC_BROWSE, g_font);
         g_status = Make(L"STATIC", L"", 0, 20, 124, 460, 44, 0, g_font);
-        g_chk4gb = Make(L"BUTTON", T(kMem4gb), BS_AUTOCHECKBOX, 20, 170, 460, 22, IDC_4GB, g_font);
-        SendMessageW(g_chk4gb, BM_SETCHECK, BST_CHECKED, 0);
-        g_chkData = Make(L"BUTTON", T(kRemoveData), BS_AUTOCHECKBOX, 20, 194, 460, 22, IDC_DATA, g_font);
+        g_chkData = Make(L"BUTTON", T(kRemoveData), BS_AUTOCHECKBOX, 20, 176, 460, 22, IDC_DATA, g_font);
         SendMessageW(g_chkData, BM_SETCHECK, BST_CHECKED, 0);  // a plain uninstall leaves nothing behind
         g_btnInstall = Make(L"BUTTON", T(kInstall), BS_DEFPUSHBUTTON, 250, 228, 110, 32, IDC_INSTALL, g_font);
         g_btnUninstall = Make(L"BUTTON", T(kUninstall), BS_PUSHBUTTON, 370, 228, 110, 32, IDC_UNINSTALL, g_font);
@@ -826,7 +820,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         else if (LOWORD(w) == IDC_INSTALL) {
             std::wstring err;
             SetCursor(LoadCursor(nullptr, IDC_WAIT));
-            bool ok = Install(EditPath(), err, SendMessageW(g_chk4gb, BM_GETCHECK, 0, 0) == BST_CHECKED);
+            bool ok = Install(EditPath(), err);
             Refresh();
             if (ok) SetStatus(g_laaFailed ? T(kDoneNo4gb) : T(kDone));
             else {
@@ -869,7 +863,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     INITCOMMONCONTROLSEX icc = {sizeof(icc), ICC_STANDARD_CLASSES};
     InitCommonControlsEx(&icc);
 
-    bool silent = false, uninstall = false, run = false, removeData = false, want4gb = true;
+    bool silent = false, uninstall = false, run = false, removeData = false;
     std::wstring dir;
     int argc = 0;
     wchar_t** argv = CommandLineToArgvW(GetCommandLineW(), &argc);
@@ -879,7 +873,6 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         else if (_wcsicmp(a.c_str(), L"/uninstall") == 0) uninstall = true;
         else if (_wcsicmp(a.c_str(), L"/uninstall-run") == 0) { uninstall = true; run = true; }
         else if (_wcsicmp(a.c_str(), L"/removedata") == 0) removeData = true;
-        else if (_wcsicmp(a.c_str(), L"/no4gb") == 0) want4gb = false;
         else if (_wcsnicmp(a.c_str(), L"/D=", 3) == 0) dir = a.substr(3);
         else if (_wcsnicmp(a.c_str(), L"/desktop=", 9) == 0) g_desktopOverride = a.substr(9);
         else if (_wcsnicmp(a.c_str(), L"/log=", 5) == 0) g_logPath = a.substr(5);
@@ -918,7 +911,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         std::wstring err;
         if (!IsGameFolder(dir)) return 3;
         if (GameRunning()) return 2;
-        return Install(dir, err, want4gb) ? 0 : 1;
+        return Install(dir, err) ? 0 : 1;
     }
 
     WNDCLASSW wc = {};

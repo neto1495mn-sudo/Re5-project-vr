@@ -1,5 +1,5 @@
 {
-  "version": "0.9.1",
+  "version": "0.9.2",
   "launcher": "re5vr-launcher.exe",
   "files": [
     {
@@ -18,69 +18,197 @@
       "src": "payload/dxvk.conf",
       "dest": "dxvk.conf"
     },
-    {
-      "src": "payload/re5vr_soco.png",
-      "dest": "re5vr\\re5vr_soco.png"
-    },
-    {
-      "src": "payload/re5vr_qte_left.png",
-      "dest": "re5vr\\re5vr_qte_left.png"
-    },
-    {
-      "src": "payload/re5vr_qte_right.png",
-      "dest": "re5vr\\re5vr_qte_right.png"
-    },
-    {
-      "src": "payload/re5vr_qte_ring.png",
-      "dest": "re5vr\\re5vr_qte_ring.png"
-    },
-    {
-      "src": "payload/re5vr_qte_smoke.png",
-      "dest": "re5vr\\re5vr_qte_smoke.png"
-    },
-    {
+                        {
       "src": "payload/re5vr-launcher.exe",
       "dest": "re5vr-launcher.exe"
     },
-    {
-      "src": "payload/re5vr_inv_silhouette.png",
-      "dest": "re5vr\\re5vr_inv_silhouette.png"
+                                {
+      "src": "payload/rpg-scope-on.flag",
+      "dest": "rpg-scope-on.flag"
     },
     {
-      "src": "payload/re5vr_inv_slot.png",
-      "dest": "re5vr\\re5vr_inv_slot.png"
+      "src": "payload/arc/uWp01.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp01.arc"
     },
     {
-      "src": "payload/re5vr_inv_error.wav",
-      "dest": "re5vr\\re5vr_inv_error.wav"
+      "src": "payload/arc/uWp02.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp02.arc"
     },
     {
-      "src": "payload/re5vr_m92f_dryfire.wav",
-      "dest": "re5vr\\re5vr_m92f_dryfire.wav"
+      "src": "payload/arc/uWp03.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp03.arc"
     },
     {
-      "src": "payload/re5vr_m92f_magin.wav",
-      "dest": "re5vr\\re5vr_m92f_magin.wav"
+      "src": "payload/arc/uWp04.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp04.arc"
     },
     {
-      "src": "payload/re5vr_m92f_magout.wav",
-      "dest": "re5vr\\re5vr_m92f_magout.wav"
+      "src": "payload/arc/uWp05.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp05.arc"
     },
     {
-      "src": "payload/re5vr_m92f_slideback.wav",
-      "dest": "re5vr\\re5vr_m92f_slideback.wav"
+      "src": "payload/arc/uWp06.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp06.arc"
     },
     {
-      "src": "payload/re5vr_m92f_slidepull.wav",
-      "dest": "re5vr\\re5vr_m92f_slidepull.wav"
+      "src": "payload/arc/uWp07.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp07.arc"
     },
     {
-      "src": "payload/re5vr_m92f_sliderelease.wav",
-      "dest": "re5vr\\re5vr_m92f_sliderelease.wav"
+      "src": "payload/arc/uWp08.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp08.arc"
     },
     {
-      "src": "payload/re5vr_SOUNDS_CREDITS.txt",
-      "dest": "re5vr\\re5vr_SOUNDS_CREDITS.txt"
+      "src": "payload/arc/uWp09.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp09.arc"
+    },
+    {
+      "src": "payload/arc/uWp0a.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp0a.arc"
+    },
+    {
+      "src": "payload/arc/uWp0b.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp0b.arc"
+    },
+    {
+      "src": "payload/arc/uWp0c.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp0c.arc"
+    },
+    {
+      "src": "payload/arc/uWp0d.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp0d.arc"
+    },
+    {
+      "src": "payload/arc/uWp0e.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp0e.arc"
+    },
+    {
+      "src": "payload/arc/uWp0f.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp0f.arc"
+    },
+    {
+      "src": "payload/arc/uWp10.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp10.arc"
+    },
+    {
+      "src": "payload/arc/uWp11.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp11.arc"
+    },
+    {
+      "src": "payload/arc/uWp12.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp12.arc"
+    },
+    {
+      "src": "payload/arc/uWp13.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp13.arc"
+    },
+    {
+      "src": "payload/arc/uWp14.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp14.arc"
+    },
+    {
+      "src": "payload/arc/uWp15.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp15.arc"
+    },
+    {
+      "src": "payload/arc/uWp16.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp16.arc"
+    },
+    {
+      "src": "payload/arc/uWp17.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp17.arc"
+    },
+    {
+      "src": "payload/arc/uWp19.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp19.arc"
+    },
+    {
+      "src": "payload/arc/uWp1a.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp1a.arc"
+    },
+    {
+      "src": "payload/arc/uWp1b.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp1b.arc"
+    },
+    {
+      "src": "payload/arc/uWp1c.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp1c.arc"
+    },
+    {
+      "src": "payload/arc/uWp1d.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp1d.arc"
+    },
+    {
+      "src": "payload/arc/uWp1e.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp1e.arc"
+    },
+    {
+      "src": "payload/arc/uWp1f.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp1f.arc"
+    },
+    {
+      "src": "payload/arc/uWp20.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp20.arc"
+    },
+    {
+      "src": "payload/arc/uWp21.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp21.arc"
+    },
+    {
+      "src": "payload/arc/uWp22.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp22.arc"
+    },
+    {
+      "src": "payload/arc/uWp23.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp23.arc"
+    },
+    {
+      "src": "payload/arc/uWp24.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp24.arc"
+    },
+    {
+      "src": "payload/arc/uWp25.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp25.arc"
+    },
+    {
+      "src": "payload/arc/uWp26.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp26.arc"
+    },
+    {
+      "src": "payload/arc/uWp27.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp27.arc"
+    },
+    {
+      "src": "payload/arc/uWp29.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp29.arc"
+    },
+    {
+      "src": "payload/arc/uWp34.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp34.arc"
+    },
+    {
+      "src": "payload/arc/uWp35.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp35.arc"
+    },
+    {
+      "src": "payload/arc/uWp38.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp38.arc"
+    },
+    {
+      "src": "payload/arc/uWp39.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp39.arc"
+    },
+    {
+      "src": "payload/arc/uWp3a.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp3a.arc"
+    },
+    {
+      "src": "payload/arc/uWp3b.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp3b.arc"
+    },
+    {
+      "src": "payload/arc/uWp45.arc",
+      "dest": "nativePC_MT\\Image\\Archive\\uWp45.arc"
     },
     {
       "src": "payload/steam_appid.txt",
@@ -90,7 +218,6 @@
     {
       "src": "payload/re5vr.ini",
       "dest": "re5vr.ini",
-      "preserve": true,
       "userdata": true
     }
   ],
