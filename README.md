@@ -9,7 +9,7 @@
 ![OpenXR](https://img.shields.io/badge/OpenXR-supported-brightgreen)
 ![Tested](https://img.shields.io/badge/tested%20with-Meta%20Quest%202-lightgrey)
 
-<img src="assets/progress.svg" alt="Development progress: Game in VR 92%, Quest Move mode 70%" width="820">
+<img src="assets/progress.svg" alt="Development progress: Game in VR 98%, Quest Move mode 70%" width="820">
 
 **[🇺🇸 English](#-english)** · **[🇧🇷 Português](#-português)**
 
