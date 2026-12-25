@@ -1,5 +1,155 @@
 # Changelog
 
+## 0.9.3
+
+### English
+
+Online play requires version 0.9.3 on both PCs.
+
+**⚠️ Updating from version 0.9.1**
+
+Reinstall the mod with the installer. The Update button of the launcher is not enough for this version.
+
+The Update button replaces only the mod's main files. It does not install:
+
+- Weapon textures and models, including the wider PSG-1 and Dragunov lenses
+- The new launcher
+- The new default settings
+- The 4 GB memory patch of the game executable
+
+How to reinstall:
+
+1. Close the game and the launcher.
+2. Download **RE5ProjectVR-Setup.exe** from this release.
+3. Run it and select the Resident Evil 5 folder. Uninstalling the old version first is not necessary.
+4. Open the game with the new launcher.
+
+The installer replaces the settings file. The previous one is saved in `re5vr\backup\re5vr.ini.anterior`.
+
+The same applies to version 0.9.2 if it was installed with the Update button. If 0.9.2 was installed with the installer, the Update button works, but the launcher and the settings stay as they are.
+
+**Online synchronization**
+
+- Body, head, arms and fingers
+- Weapon position, aim, manual reload and shots
+- Knife and melee
+- Grenades, eggs and healing items
+- Items picked up
+- Weapons and items thrown or dropped
+
+**Collision**
+
+- Hands and fingers against scenery, doors, crates, barrels and partner
+- Knife and weapon against scenery and objects
+
+**Throw physics**
+
+- Throw speed based on controller speed
+- Weight per weapon
+- Impact with scenery and floor
+- Impact sounds
+
+**Body and holsters**
+
+- Torso and holsters follow the head
+- Holsters tab in the Y+B menu, with position settings
+- Separate view and position settings for arcs and holsters
+- Knife can be drawn with the right hand
+
+**Controls**
+
+- Run with one click of the left stick
+- Partner orders: B + left stick forward (Attack), B + left stick back (Cover)
+- Laser on/off option in the launcher
+
+**Adjustments**
+
+- Rocket launchers use the game's original scope
+- Leg rotation when turning
+- Hand stability when operating the bolt on long guns
+
+**Fixes**
+
+- Pistol shaking with female characters
+- Weapon disappearing in the air when drawing the knife
+- Elbow bending in the wrong direction
+- Particle depth (smoke, dust and fire)
+- Rocket launcher not firing from the shoulder
+
+### Português
+
+O modo online exige a versão 0.9.3 nos dois PCs.
+
+**⚠️ Atualização a partir da versão 0.9.1**
+
+Reinstale o mod pelo instalador. O botão Atualizar do launcher não é suficiente para esta versão.
+
+O botão Atualizar troca apenas os arquivos principais do mod. Ele não instala:
+
+- Texturas e modelos das armas, incluindo as lentes maiores da PSG-1 e da Dragunov
+- O launcher novo
+- Os ajustes padrão novos
+- O patch de memória de 4 GB do executável do jogo
+
+Como reinstalar:
+
+1. Feche o jogo e o launcher.
+2. Baixe o **RE5ProjectVR-Setup.exe** nesta versão.
+3. Execute e selecione a pasta do Resident Evil 5. Não é necessário desinstalar a versão antiga.
+4. Abra o jogo pelo launcher novo.
+
+O instalador substitui o arquivo de ajustes. O anterior fica salvo em `re5vr\backup\re5vr.ini.anterior`.
+
+O mesmo vale para a versão 0.9.2 instalada pelo botão Atualizar. Se a 0.9.2 foi instalada pelo instalador, o botão Atualizar funciona, mas o launcher e os ajustes continuam os mesmos.
+
+**Sincronização online**
+
+- Corpo, cabeça, braços e dedos
+- Posição da arma, mira, recarga manual e tiros
+- Faca e golpes
+- Granadas, ovos e itens de cura
+- Itens coletados
+- Armas e itens arremessados ou caindo no chão
+
+**Colisão**
+
+- Mãos e dedos com cenário, portas, caixas, barris e parceiro
+- Faca e arma com cenário e objetos
+
+**Física de arremesso**
+
+- Velocidade do arremesso conforme a velocidade do controle
+- Peso por arma
+- Impacto com cenário e chão
+- Sons de impacto
+
+**Corpo e coldres**
+
+- Tronco e coldres acompanham a cabeça
+- Aba de coldres no menu Y+B, com ajuste de posição
+- Ajustes de visão e posição separados para arcos e coldres
+- Faca pode ser sacada com a mão direita
+
+**Controles**
+
+- Corrida com um clique no analógico esquerdo
+- Ordens ao parceiro: B + analógico esquerdo para a frente (Atacar), B + analógico esquerdo para trás (Cobertura)
+- Opção de ligar e desligar o laser no launcher
+
+**Ajustes**
+
+- Lança-foguetes usam a luneta original do jogo
+- Rotação das pernas ao virar
+- Estabilidade da mão ao operar o ferrolho das armas longas
+
+**Correções**
+
+- Tremor da pistola com as personagens femininas
+- Arma que sumia no ar ao sacar a faca
+- Cotovelo dobrando para o lado errado
+- Profundidade das partículas (fumaça, poeira e fogo)
+- Lança-foguetes que não atirava no ombro
+
 ## 0.9.2
 
 ### English

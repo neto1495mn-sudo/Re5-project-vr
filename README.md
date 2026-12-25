@@ -29,7 +29,7 @@
 
 The story, levels, enemies and co‑op are still the original RE5. What changes is how you play it.
 
-> 🚧 **Work in progress.** Version **0.9.2** is out: download the installer from the [Releases](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest) page.
+> 🚧 **Work in progress.** Version **0.9.3** is out: download the installer from the [Releases](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest) page.
 
 ### 🚧 What is still missing
 
@@ -153,7 +153,7 @@ Fan project, not affiliated with or endorsed by Capcom. Resident Evil is a Capco
 
 A história, as fases, os inimigos e o co‑op continuam sendo os do RE5 original. O que muda é como você joga.
 
-> 🚧 **Projeto em desenvolvimento.** A versão **0.9.2** já saiu: baixe o instalador na página [Releases](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest).
+> 🚧 **Projeto em desenvolvimento.** A versão **0.9.3** já saiu: baixe o instalador na página [Releases](https://github.com/neto1495mn-sudo/Re5-project-vr/releases/latest).
 
 ### 🚧 O que ainda falta
 
