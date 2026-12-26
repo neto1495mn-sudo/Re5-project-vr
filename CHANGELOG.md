@@ -1,5 +1,65 @@
 # Changelog
 
+## 0.9.4
+
+### English
+
+Online play: use the same version on both PCs.
+
+**⚠️ Updating**
+
+- From version 0.9.3 or 0.9.2 installed with the installer: the Update button of the launcher works. The launcher and the settings file stay as they are.
+- From version 0.9.1, or if the installer of 0.9.2 or later was never used: reinstall with **RE5ProjectVR-Setup.exe**. The Update button does not install the weapon models and textures, the new launcher, the default settings or the 4 GB memory patch.
+
+The installer replaces the settings file. The previous one is saved in `re5vr\backup\re5vr.ini.anterior`.
+
+**Weapons and holsters**
+
+- A released weapon returns to its holster, standing, walking or running
+- A weapon released near its holster always returns to it
+- A weapon falls to the floor only when thrown
+- All weapons can be released from the hand, including rocket launchers, grenade launchers, longbow, gatling gun, flamethrower, stun rod, L.T.D. and proximity bomb
+- Large weapons are stored on the back and drawn over the shoulder
+
+**Rocket launcher**
+
+- Scope option in the Y+B menu, Weapons tab: lens on the launcher or the game's original scope
+
+**Quest Move**
+
+- Automatic reload only, with the A button
+- Rotating statues held with either grip and turned with the left stick
+- Fixed guns held with either grip and fired with either trigger
+
+### Português
+
+Modo online: use a mesma versão nos dois PCs.
+
+**⚠️ Atualização**
+
+- A partir da versão 0.9.3 ou 0.9.2 instalada pelo instalador: o botão Atualizar do launcher funciona. O launcher e o arquivo de ajustes continuam os mesmos.
+- A partir da versão 0.9.1, ou se o instalador da 0.9.2 ou posterior nunca foi usado: reinstale com o **RE5ProjectVR-Setup.exe**. O botão Atualizar não instala os modelos e texturas das armas, o launcher novo, os ajustes padrão nem o patch de memória de 4 GB.
+
+O instalador substitui o arquivo de ajustes. O anterior fica salvo em `re5vr\backup\re5vr.ini.anterior`.
+
+**Armas e coldres**
+
+- A arma solta volta para o coldre, com o jogador parado, andando ou correndo
+- A arma solta perto do coldre sempre volta para ele
+- A arma só cai no chão quando é arremessada
+- Todas as armas podem ser soltas da mão, incluindo lança-foguetes, lança-granadas, arco, metralhadora giratória, lança-chamas, bastão de choque, L.T.D. e bomba de proximidade
+- Armas grandes ficam guardadas nas costas e são sacadas pelo ombro
+
+**Lança-foguetes**
+
+- Opção de mira no menu Y+B, aba Weapons: lente na arma ou luneta original do jogo
+
+**Quest Move**
+
+- Recarga somente automática, pelo botão A
+- Estátuas giratórias seguradas com qualquer grip e giradas com o analógico esquerdo
+- Armas fixas seguradas com qualquer grip e disparadas com qualquer gatilho
+
 ## 0.9.3
 
 ### English
