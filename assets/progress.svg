@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Development progress: Game in VR 100%, Quest Move mode 70%">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Development progress: Game in VR 100%, Quest Move mode 90%">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#14171c"/>
@@ -48,14 +48,14 @@
 
   <!-- Quest Move -->
   <text x="40" y="164" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e8eaed">Quest Move mode <tspan fill="#6b7480" font-weight="400">·  Modo Quest Move</tspan></text>
-  <text x="860" y="166" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#4db8ff">70%</text>
+  <text x="860" y="166" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#4db8ff">90%</text>
   <rect x="40" y="176" width="820" height="26" rx="13" fill="#1d2127"/>
   <g clip-path="url(#clip2)">
-    <rect x="40" y="176" width="574" height="26" fill="url(#blue)">
-      <animate attributeName="width" from="0" to="574" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
+    <rect x="40" y="176" width="738" height="26" fill="url(#blue)">
+      <animate attributeName="width" from="0" to="738" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
     </rect>
-    <rect x="40" y="176" width="574" height="13" fill="url(#shine)">
-      <animate attributeName="width" from="0" to="574" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
+    <rect x="40" y="176" width="738" height="13" fill="url(#shine)">
+      <animate attributeName="width" from="0" to="738" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
     </rect>
   </g>
 
